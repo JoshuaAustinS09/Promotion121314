@@ -6,7 +6,12 @@ const rnd = (key: string, min: number, max: number) => min + random(key) * (max 
 
 // Lingkungan 3D: bintang, garis kecepatan, dan batu melayang.
 // frame dikirim lewat props, jadi bisa dipakai ulang di S2 dan S5.
-export const SpaceEnvironment: React.FC<{frame: number; speed?: number}> = ({frame, speed = 1}) => {
+export const SpaceEnvironment: React.FC<{frame: number; speed?: number; streaks?: number; rocks?: number}> = ({
+  frame,
+  speed = 1,
+  streaks = 14,
+  rocks = 8,
+}) => {
   const stars = useMemo(() => {
     const arr = new Float32Array(300 * 3);
     for (let i = 0; i < 300; i++) {
@@ -27,7 +32,7 @@ export const SpaceEnvironment: React.FC<{frame: number; speed?: number}> = ({fra
       </points>
 
       {/* Garis kecepatan: melesat dari jauh ke arah kamera lalu mengulang */}
-      {new Array(14).fill(0).map((_, i) => {
+      {new Array(streaks).fill(0).map((_, i) => {
         const x = rnd(`lx${i}`, 3, 11) * (i % 2 ? 1 : -1);
         const y = rnd(`ly${i}`, -5, 5);
         const z = -16 + ((frame * 0.45 * speed + rnd(`lz${i}`, 0, 22)) % 22);
@@ -40,7 +45,7 @@ export const SpaceEnvironment: React.FC<{frame: number; speed?: number}> = ({fra
       })}
 
       {/* Batu kecil berputar */}
-      {new Array(8).fill(0).map((_, i) => (
+      {new Array(rocks).fill(0).map((_, i) => (
         <mesh
           key={`r${i}`}
           position={[rnd(`rx${i}`, -9, 9), rnd(`ry${i}`, -4.5, 3), rnd(`rz${i}`, -7, -2) + frame * 0.012 * speed]}

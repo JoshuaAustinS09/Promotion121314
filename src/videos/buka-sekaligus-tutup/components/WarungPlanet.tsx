@@ -7,13 +7,14 @@ type Props = {
   position: [number, number, number];
   tilt?: number; // miring ke arah lawan (radian)
   spin?: number; // putaran permukaan planet (radian)
+  patchCount?: number; // kurangi kalau scene sudah ramai
 };
 
 export const PLANET_R = 1.55;
 
 // Bercak permukaan: posisinya "acak" tapi sama di setiap frame (pakai seed)
-const patches = (seed: string) =>
-  new Array(6).fill(0).map((_, i) => {
+const patches = (seed: string, count: number) =>
+  new Array(count).fill(0).map((_, i) => {
     const a = random(`${seed}-a${i}`) * Math.PI * 2;
     const y = random(`${seed}-y${i}`) * 1.4 - 0.9;
     const r = Math.sqrt(1 - Math.min(1, y * y));
@@ -23,7 +24,7 @@ const patches = (seed: string) =>
     };
   });
 
-export const WarungPlanet: React.FC<Props> = ({variant, position, tilt = 0, spin = 0}) => {
+export const WarungPlanet: React.FC<Props> = ({variant, position, tilt = 0, spin = 0, patchCount = 6}) => {
   const open = variant === "buka";
   const ground = open ? palette.mint : palette.teal;
   const patch = open ? palette.teal : palette.slate;
@@ -36,7 +37,7 @@ export const WarungPlanet: React.FC<Props> = ({variant, position, tilt = 0, spin
           <sphereGeometry args={[PLANET_R, 40, 40]} />
           <meshStandardMaterial color={ground} roughness={0.8} />
         </mesh>
-        {patches(variant).map((p, i) => (
+        {patches(variant, patchCount).map((p, i) => (
           <mesh key={i} position={p.pos}>
             <sphereGeometry args={[p.size, 16, 16]} />
             <meshStandardMaterial color={patch} roughness={0.9} />
