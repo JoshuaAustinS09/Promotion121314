@@ -1,8 +1,9 @@
 import React from "react";
 import { ThreeCanvas } from "@remotion/three";
-import { AbsoluteFill, Easing, interpolate, random, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Pelanggan3D } from "../components/Pelanggan3D";
 import { PlanetWarung } from "../components/PlanetWarung";
+import { SpaceEnvironment } from "../components/SpaceEnvironment";
 import { SubtitleVO } from "../components/SubtitleVO";
 import { C } from "../theme";
 import { manrope } from "../components/fonts";
@@ -29,28 +30,10 @@ export const S4Pelanggan: React.FC = () => {
     <AbsoluteFill style={{ backgroundColor: C.slate }}>
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 45%, rgba(0,0,0,0.45), rgba(0,0,0,0.82))" }} />
 
-      {/* bintang: layer paling belakang, gerak paling lambat (parallax) */}
-      <AbsoluteFill style={{ transform: `translateY(${frame * 0.15}px)` }}>
-        {new Array(40).fill(0).map((_, i) => (
-          <div
-            key={i}
-            style={{
-              position: "absolute",
-              left: random(`x${i}`) * width,
-              top: random(`y${i}`) * height,
-              width: 3 + random(`s${i}`) * 4,
-              height: 3 + random(`s${i}`) * 4,
-              borderRadius: "50%",
-              backgroundColor: C.peach,
-              opacity: 0.25 + random(`o${i}`) * 0.4,
-            }}
-          />
-        ))}
-      </AbsoluteFill>
-
       <ThreeCanvas width={width} height={height} camera={{ position: [0, 0, 10], fov: 40 }}>
         <ambientLight intensity={0.9} />
         <directionalLight position={[3, 4, 6]} intensity={1.6} />
+        <SpaceEnvironment frame={frame} speed={0.7} streaks={10} rocks={8} />
         <PlanetWarung position={[-5.4 - drift, -1.2, -1]} color={C.slate} open rotationY={0.3 + frame * 0.004} />
         <PlanetWarung position={[5.4 + drift, -1.2, -1]} color={C.teal} open={false} rotationY={-0.3 - frame * 0.004} />
         <Pelanggan3D

@@ -4,6 +4,7 @@ import { AbsoluteFill, Easing, interpolate, spring, useCurrentFrame, useVideoCon
 import { Dualis } from "../components/Dualis";
 import { SitoMesh } from "../components/SitoMesh";
 import { PlanetS5 } from "../components/PlanetS5";
+import { SpaceEnvironment } from "../components/SpaceEnvironment";
 import { SubtitleVO } from "../components/SubtitleVO";
 import { manrope } from "../components/fonts";
 import { palette } from "../theme";
@@ -46,6 +47,7 @@ export const S5Tahan: React.FC = () => {
         <ThreeCanvas width={width} height={height} camera={{ position: [0, 0, 11], fov: 40 }}>
           <ambientLight intensity={0.8} />
           <directionalLight position={[3, 4, 6]} intensity={1.6} />
+          <SpaceEnvironment frame={frame} speed={1.2} streaks={16} rocks={10} />
 
           <group position={[0, DUALIS_Y, DUALIS_Z]}>
             <Dualis frame={frame} leftHand={[-handX, handY, 0.3]} rightHand={[handX, handY, 0.3]} fist={fist} />
