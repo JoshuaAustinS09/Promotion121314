@@ -7,6 +7,7 @@ type Props = {
   frame: number;
   leftHand?: Vec3; // posisi tangan bisa diubah (dipakai lagi di S5)
   rightHand?: Vec3;
+  fist?: number; // 0 = telapak terbuka, 1 = mengepal
 };
 
 // Setengah jubah bergelombang. side -1 = kiri, 1 = kanan
@@ -44,7 +45,7 @@ const Glow: React.FC = () => (
 );
 
 // Lengan + sarung tangan besi dengan telapak menghadap ke atas
-const Arm: React.FC<{side: 1 | -1; hand: Vec3; color: string}> = ({side, hand, color}) => {
+const Arm: React.FC<{side: 1 | -1; hand: Vec3; color: string; fist: number}> = ({side, hand, color, fist}) => {
   const from = [side * 0.9, 0.35, 0];
   const dx = hand[0] - from[0];
   const dy = hand[1] - from[1];
@@ -67,7 +68,11 @@ const Arm: React.FC<{side: 1 | -1; hand: Vec3; color: string}> = ({side, hand, c
           <Metal color={color} />
         </mesh>
         {[-0.24, 0, 0.24].map((z) => (
-          <mesh key={z} position={[side * 0.45, 0.16, z]} rotation={[0, 0, side * 0.7]}>
+          <mesh
+            key={z}
+            position={[side * (0.45 - 0.17 * fist), 0.16 + 0.22 * fist, z]}
+            rotation={[0, 0, side * (0.7 + 1.9 * fist)]}
+          >
             <boxGeometry args={[0.46, 0.14, 0.17]} />
             <Metal color={color} />
           </mesh>
@@ -77,7 +82,7 @@ const Arm: React.FC<{side: 1 | -1; hand: Vec3; color: string}> = ({side, hand, c
   );
 };
 
-export const Dualis: React.FC<Props> = ({frame, leftHand = [-3.55, -0.8, 0.3], rightHand = [3.55, -0.8, 0.3]}) => {
+export const Dualis: React.FC<Props> = ({frame, leftHand = [-3.55, -0.8, 0.3], rightHand = [3.55, -0.8, 0.3], fist = 0}) => {
   const halves = [
     {side: -1 as const, color: palette.slate, theta: Math.PI},
     {side: 1 as const, color: palette.teal, theta: 0},
@@ -154,8 +159,8 @@ export const Dualis: React.FC<Props> = ({frame, leftHand = [-3.55, -0.8, 0.3], r
         <Glow />
       </mesh>
 
-      <Arm side={-1} hand={leftHand} color={palette.slate} />
-      <Arm side={1} hand={rightHand} color={palette.teal} />
+      <Arm side={-1} hand={leftHand} color={palette.slate} fist={fist} />
+      <Arm side={1} hand={rightHand} color={palette.teal} fist={fist} />
     </group>
   );
 };

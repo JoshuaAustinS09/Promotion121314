@@ -9,6 +9,8 @@ export const palette = {
   teal: "#2F6F6B", // sisi kanan DUALIS, tombol CTA
 } as const;
 
+export const C = palette;
+
 export const theme: Theme = {
   name: "buka-sekaligus-tutup",
   colors: {
