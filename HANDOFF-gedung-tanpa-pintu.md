@@ -1,6 +1,6 @@
 # HANDOFF: Gedung Tanpa Pintu (siteworthy-remotion)
 
-Terakhir diperbarui: setelah S2 (Tidak bisa masuk) versi 3D dikirim. S1 dan S2 sudah 3D, S3-S8 masih placeholder 2D.
+Terakhir diperbarui: setelah S3 (Kosong) versi 3D dikirim. S1-S3 sudah 3D, S4-S8 masih placeholder 2D.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill `/siteworthy-remotion`, mode lanjutan.
@@ -8,7 +8,7 @@ Terakhir diperbarui: setelah S2 (Tidak bisa masuk) versi 3D dikirim. S1 dan S2 s
 - Kalau kode berbeda dengan dokumen ini, kode yang menang; beri tahu Josh bedanya.
 - Jangan mengubah theme, komponen bersama, atau `siteworthy-kit/` tanpa diminta. Jangan kirim ulang kit.
 - Claude hanya menulis kode. Josh yang menjalankan dan me-render. VO, SFX, dan musik tidak dibuat Claude.
-- Kerjakan dari scene 🟡 pertama (S3), kecuali Josh minta scene lain. Gaya kerja: satu scene beserta komponennya per giliran.
+- Kerjakan dari scene 🟡 pertama (S4), kecuali Josh minta scene lain. Gaya kerja: satu scene beserta komponennya per giliran.
 - `SitoMesh.tsx` milik Josh ada di `src/videos/gedung-tanpa-pintu/components/SitoMesh.tsx` (sudah pernah diunggah, JANGAN ditulis ulang). Komponen murni: `pose` = {x,y,scale,squashX?,squashY?,rotY?,rotZ?,blink?,lookX?,lookY?}; mengekspor `CAMERA`, `worldX`, `worldY`, `pxToUnits` yang diturunkan dari `CANVAS` di `siteworthy-kit/safeZone` (9:16!). Untuk S4 jangan pakai helper px-ke-dunia itu apa adanya karena video ini 16:9 dengan kamera lain; pakai koordinat dunia gedung (satuan = skala `world.ts`) dan atur `scale` Sito.
 - Folder `siteworthy-kit/` TIDAK ikut di zip terakhir Josh (hanya `videos/`, `Root.tsx`, `index.ts`). Kode memakainya lewat import, jadi minta Josh mengunggah kit hanya kalau scene baru butuh API kit yang belum tercatat di sini.
 
@@ -189,6 +189,7 @@ src/components/SitoMesh.tsx    (kode Sito yang sudah ada)
 - Audio lewat `AudioLayer` kit; VO `vo/s1..s8.mp3`, SFX `sfx/01..10`, musik nonaktif.
 - Video demo: `OffthreadVideo` dengan `trimBefore` (butuh Remotion 4.0.319+). Titik mulai klip di `assets.ts` → `CLIP_START`. Di S6 klip desktop dilanjutkan dari S5 (`trimBefore = CLIP_START.desktop + 165`).
 - S2 3D: kamera mulai di pose akhir S1 (`HOOK_CAM_TO`) dan "menunduk" cepat (85% jarak di 1/3 awal, sisanya merayap linear sampai f90) ke pose `S2_CAM_TO` = pos (2.5, 1.7, 14), pitch 2°, yaw 10° (melihat gedung penuh dan trotoar). Calon Klien: jalan lurus di x=0 dari z=5.4 ke pintu tengah (z=0.36) selama f0-45 (kecepatan tetap, ±3,4 sat/dtk), benturan di lokal f45 (= `03-bonk` global f135), tertahan 3 frame, terpental mundur ke z=1.9 sampai f78 (easing out cubic), badan condong ke belakang, tangan terangkat kaget, lalu tangan kanan menggaruk kepala (f58-70), kepala miring, badan berputar ke 3/4 menghadap kamera (`rotY` π → π-0.9). Efek benturan: `ImpactRing` biru tipis (opacity 0.55) + `DustBurst` kecil (12 partikel) + guncangan kamera amp 0.5. Caption "Tidak bisa masuk." delay 38 (muncul saat VO sampai kalimat itu, sebelum benturan). Semua angka S2 ada di `components/worldS2.ts`.
+- S3 3D: kamera merayap linear (tanpa berhenti) dari `S2_CAM_TO` ke `S3_CAM_TO` = pos (1.0, 1.7, 13.5), pitch 2°, yaw 6°. Papan info (`InfoBoard3D`) berdiri di trotoar di x=-3.0, z=4.2 menghadap +z: dua tiang, bingkai `COLORS.trim`, panel putih, kepala biru, tiga slot kosong tanpa teks. Tiga `QuestionMark3D` biru (emissive 0.35) keluar dari tiga slot di lokal f8, f22, f36 (spring), naik ke atas papan dan melayang (bob + goyang), lalu mengempis sambil berputar di f62, f66, f70 (VO "Kosong."). Calon Klien (`CalonKlienS3`): f0-14 tangan kanan turun dari kepala; f0-28 berbalik dan turun dari undakan ke depan papan di (x=-1.0, z=3.9) dengan langkah pelan (amplitudo ×0,75); f28-50 menghadap -x (papan), mendongak; f46-60 badan melorot (menghela napas); f50-62 berbalik lewat menghadap kamera; f60-89 berjalan malas ke +x sampai (x=1.2, z=4.2), menghadap +x. Pada f89 ia belum berhenti (kecepatan ±1,1 sat/dtk), supaya S4 melanjutkan. Caption "Layanan? Harga? Kontak?" delay 4 (muncul di awal, tanda tanya menyusul mengikuti VO). Semua angka S3 ada di `components/worldS3.ts`.
 - Kontinuitas dunia antar scene: komponen dunia (`Trees`, `Clouds`, `Birds`, `Cars`) memakai frame lokal. Mereka sekarang punya prop opsional `frameOffset` (default 0, jadi S1 tidak berubah). Di scene 3D berikutnya kirim `frameOffset={scenes.<scene>.from}` supaya gerak melanjutkan frame global.
 - Rencana 3D (dari konsep): `ThreeCanvas` + HTML teks di atasnya, gerak dari `useCurrentFrame()` bukan `useFrame()`, `random()` dari Remotion, layar video 3D lewat `<Video headless onVideoFrame>` dari `@remotion/media` (API-nya belum diverifikasi Claude, cek dokumentasi saat tiba di S5).
 - Tidak ada perubahan di luar konsep yang diminta Josh sejauh ini, kecuali: nama file `composition.tsx` (bukan `Video.tsx`) dan nama aset sesuai file asli Josh (`Logo_No_BG.png`, `mobile.jpeg`).
@@ -198,14 +199,14 @@ src/components/SitoMesh.tsx    (kode Sito yang sudah ada)
 |---|---|---|---|---|---|
 | 1 | `scenes/SceneHook.tsx` | 0 | 90 | Hook 3D: gedung, kamera dolly+shake, 3 pintu tertutup + debu, dunia hidup, teks HTML di langit | ✅ dikirim (belum diverifikasi render) |
 | 2 | `scenes/SceneTidakBisaMasuk.tsx` | 90 | 90 | 3D: Calon Klien jalan, menabrak pintu, terpental, bingung; kamera lanjut dari S1; caption "Tidak bisa masuk." | ✅ dikirim (belum diverifikasi render) |
-| 3 | `scenes/SceneKosong.tsx` | 180 | 90 | Caption "Layanan? Harga? Kontak?" | 🟡 caption jadi, 3D belum |
+| 3 | `scenes/SceneKosong.tsx` | 180 | 90 | 3D: papan info kosong, tiga tanda tanya melayang, Calon Klien membaca lalu berbalik pergi; kamera lanjut dari S2; caption "Layanan? Harga? Kontak?" | ✅ dikirim (belum diverifikasi render) |
 | 4 | `scenes/SceneSitoMuncul.tsx` | 270 | 105 | Gelombang biru 2D + caption "Siteworthy" | 🟡 Sito 3D belum |
 | 5 | `scenes/SceneWebsiteDemo.tsx` | 375 | 165 | Video demo desktop di bingkai 2D + caption + label demo | 🟡 laptop 3D belum |
 | 6 | `scenes/SceneMobile.tsx` | 540 | 90 | Desktop lanjut + ponsel 2D + caption + label demo | 🟡 ponsel 3D belum |
 | 7 | `scenes/SceneHarga.tsx` | 630 | 180 | Dua kartu harga 2D, angka naik, teks lengkap | 🟡 kartu 3D belum |
 | 8 | `scenes/SceneCta.tsx` | 810 | 90 | Tombol "DM SITEWORTHY" berdenyut + glow | 🟡 pintu/Sito 3D belum |
 
-Belum diverifikasi: Claude tidak menjalankan `npm run dev`/render, jadi belum ada konfirmasi bahwa kode terkompilasi, bahwa komposisi S1 (teks vs puncak gedung) terlihat seperti hitungan, dan bahwa S2 (Calon Klien tidak tertutup caption, tidak tembus pintu, kamera tidak memotong gedung) terlihat seperti hitungan. Hitungan proyeksi kamera ada di komentar `world.ts`.
+Belum diverifikasi: Claude tidak menjalankan `npm run dev`/render, jadi belum ada konfirmasi bahwa kode terkompilasi, bahwa komposisi S1 (teks vs puncak gedung) terlihat seperti hitungan, bahwa S2 (Calon Klien tidak tertutup caption, tidak tembus pintu, kamera tidak memotong gedung) terlihat seperti hitungan, dan bahwa S3 (papan dan tanda tanya terbaca di tepi kiri layar, Calon Klien tidak tertutup caption, tanda tanya tidak tertutup apa pun) terlihat seperti hitungan. Hitungan proyeksi kamera ada di komentar `world.ts`.
 
 ## 5. Yang sudah dibuat
 | File | Fungsi |
@@ -226,8 +227,14 @@ Belum diverifikasi: Claude tidak menjalankan `npm run dev`/render, jadi belum ad
 | `.../components/DemoLabel.tsx` | tanpa props; label "Contoh demo. Fitur mengikuti paket." (S5-6) |
 | `.../components/WatermarkWide.tsx` | props `{logoFile, ringText?, size?, darkFrom?, opacity?}` |
 | `.../scenes/SceneHook.tsx` | S1 3D (ThreeCanvas + teks HTML di atasnya) |
+| `.../components/worldS3.ts` | konstanta S3: `S3_CAM_FROM/TO/DURATION/EASE`, `BOARD_X/Z`, `BOARD_SLOT_Y`, `READ_X/Z`, `WALK_IN_END`, `LEAVE_START`, **pose akhir untuk S4:** `S3_END_X` (1.2), `S3_END_Z` (4.2), `S3_END_ROT_Y` (π/2), dan fungsi `clientPos3(f)`, `clientRotY3(f)`, `clientPathLen3(f)`, `clientWalkPhase3(f)` |
+| `.../components/InfoBoard3D.tsx` | props `{x?, z?}` (default `BOARD_X/Z`); papan info statis dengan tiga slot kosong, tanpa teks |
+| `.../components/QuestionMark3D.tsx` | props `{pose: {x, y, z, scale, rotY?, rotZ?}}`; tanda tanya biru low-poly (komponen murni), `scale` 0 = tidak tampil |
+| `.../components/QuestionMarksS3.tsx` | tanpa props; koreografi tiga tanda tanya S3 (keluar dari slot, melayang, mengempis) |
+| `.../components/CalonKlienS3.tsx` | tanpa props; koreografi Calon Klien S3 (turun, membaca papan, melorot, berbalik, pergi) |
 | `.../scenes/SceneTidakBisaMasuk.tsx` | S2 3D (ThreeCanvas + `CaptionBox` HTML di atasnya) |
-| `.../scenes/Scene*.tsx` (S3-S8) | scene placeholder 2D. Komentar di tiap file memuat visual 3D yang harus dibangun, VO, dan SFX scene itu |
+| `.../scenes/SceneKosong.tsx` | S3 3D (ThreeCanvas + `CaptionBox` HTML di atasnya) |
+| `.../scenes/Scene*.tsx` (S4-S8) | scene placeholder 2D. Komentar di tiap file memuat visual 3D yang harus dibangun, VO, dan SFX scene itu |
 | `.../components/palette3d.ts` | `COLORS` (warna 3D turunan palet konsep), `mixHex(a,b,t)`. Jangan pakai `useTheme()` di dalam `ThreeCanvas` |
 | `.../components/world.ts` | `deg`, `DOOR_X`, `DOOR_HITS` (frame lokal S1: 16, 28, 40), `HOOK_CAM_FROM/TO`, `CAMERA_FOV` (45) |
 | `.../components/CameraRig.tsx` | props `{from, to, duration, start?, easing?, shakes?}`; tipe `CamPose {pos, pitch, yaw?}`, `Shake {frame, amp, decay?}`. Dipakai ulang di scene 3D lain |
@@ -252,9 +259,9 @@ Komponen yang disebut konsep tapi BELUM dibuat: `Screen3D`, `PriceCard3D`, konfe
 | `sfx/01-boom` … `10-click` (.mp3) | 0, 15, 135, 180, 270, 375, 420, 540, 630, 825 | dibuat Josh sendiri, status belum diketahui |
 
 ## 7. Sisa pekerjaan (berurutan)
-1. **Langkah berikutnya yang paling spesifik:** S3 (Kosong, f180-270): lanjutkan dunia S2. Calon Klien mulai di posisi akhir S2 (x=`CLIENT_X`, z=`CLIENT_BACK_Z`=1.9, `rotY`=`CLIENT_END_ROT_Y`, tangan kanan di kepala: `armR`=-2.5, `armRoll`=0.5, `headTilt`=0.18; impor dari `worldS2.ts`). Kamera mulai dari `S2_CAM_TO`. Tambah tanda tanya 3D melayang (komponen baru, mis. `QuestionMark3D`), papan info kosong di dinding (komponen baru, mis. `InfoBoard3D`), lalu ia berbalik dan pergi (tulis sebagai pose baru lewat `Person3D`). Caption "Layanan? Harga? Kontak?" sudah ada di scene placeholder. SFX 04-empty mulai di lokal f0. Kirim `frameOffset={scenes.kosong.from}` ke `Trees/Clouds/Birds/Cars`, dan pakai `doorHits={DOORS_SEALED}` di `Building`.
-2. Tunggu feedback Josh soal tampilan S1 dan S2 (komposisi teks vs gedung S1, timing hantaman pintu vs `02-doors.mp3`, posisi Calon Klien vs caption S2, timing benturan vs `03-bonk.mp3`).
-3. S4: Sito jatuh (pakai `SitoMesh.tsx` milik Josh), gelombang biru, Calon Klien menoleh.
+1. **Langkah berikutnya yang paling spesifik:** S4 (Sito muncul, f270-375, 105 frame): Sito jatuh dari langit (pakai `SitoMesh` milik Josh lewat `pose`, jangan ditulis ulang; `rotY` memperlihatkan ketebalan, `squashX/squashY` untuk peyot saat mendarat), gelombang biru `COLORS.blue` menyebar saat mendarat (SFX 05-drop di lokal f0, jadi pendaratan sekitar f0-18; mulai dari atas layar), Calon Klien menoleh. Pose awal: kamera `S3_CAM_TO`; Calon Klien di (`S3_END_X`, `S3_END_Z`), `rotY`=`S3_END_ROT_Y`, masih berjalan pelan ke +x (kecepatan ±1,1 sat/dtk) lalu berhenti dan menoleh ke Sito (tulis pose baru lewat `Person3D`, mis. berputar `rotY` ke arah Sito dan `headTilt`). Papan info dan tanda tanya S3 sudah hilang atau bisa dibiarkan (papan `InfoBoard3D` masih berdiri di dunia; keputusan untuk S4: tetap tampil sebagai latar). Gelombang biru bisa dibuat 2D (HTML `AbsoluteFill` dengan lingkaran membesar dan clip) di atas canvas supaya ringan, tetapi konsep bilang "menyapu layar" dan latar S4 ada di `sceneBg.sitoMuncul`. Caption "Siteworthy" sudah ada di scene placeholder. Kirim `frameOffset={scenes.sitoMuncul.from}` ke `Trees/Clouds/Birds/Cars`, dan pakai `doorHits={DOORS_SEALED}`. Catatan `SitoMesh`: helper `worldX/worldY/pxToUnits` memakai `CANVAS` 9:16 dari kit, jadi jangan dipakai; tentukan posisi Sito langsung dalam satuan dunia gedung (gedung tinggi 7,2, orang 1,85, Sito model ±2,1 × `scale`).
+2. Tunggu feedback Josh soal tampilan S1, S2, dan S3 (komposisi teks vs gedung S1, timing hantaman pintu vs `02-doors.mp3`, posisi Calon Klien vs caption S2, timing benturan vs `03-bonk.mp3`, apakah tanda tanya S3 terbaca dan tidak terlalu dekat tepi kiri layar).
+3. (S4 sudah di langkah 1)
 4. S5: tembok terbelah, interior menyala, `Screen3D` laptop dengan video demo, Calon Klien masuk.
 5. S6: ponsel 3D keluar dari laptop.
 6. S7: `PriceCard3D` dua kartu.
@@ -280,5 +287,10 @@ Komponen yang disebut konsep tapi BELUM dibuat: `Screen3D`, `PriceCard3D`, konfe
 - S2: kamera berdiri di x=2.5 (agak kanan) sehingga sayap kanan gedung nyaris di tepi kanan layar. Kalau terpotong, geser `S2_CAM_TO.pos[0]` ke ±2.
 - S2: Calon Klien terlihat dari belakang sampai benturan, wajahnya baru terlihat di akhir (3/4). Disengaja supaya "menabrak" terbaca jelas.
 - S2: `Props.tsx` diubah (prop opsional `frameOffset`, default 0). Satu-satunya perubahan di komponen bersama; S1 tidak terpengaruh.
+- S3: semua angka (kamera `S3_CAM_TO`, posisi papan x=-3.0 z=4.2, lintasan dan sudut `rotY` Calon Klien, waktu pop tanda tanya f8/f22/f36 dan hilang f62/66/70) adalah hitungan/tebakan, belum dilihat hasil render. Tuning ada di `worldS3.ts`, `QuestionMarksS3.tsx`, `CalonKlienS3.tsx`.
+- S3: hitungan kasar menaruh papan di ±19-37% lebar layar dari kiri (tepi kiri papan ±370 px), dan kaki Calon Klien ±260 px di atas dasar layar (caption berakhir ±235 px), jadi tipis margin dari caption. Kalau kaki tertutup caption, naikkan `S3_CAM_TO.pos[2]` atau turunkan `pitch`.
+- S3: `CaptionBox` punya jeda per kata tetap 4 frame, jadi caption "Layanan? Harga? Kontak?" penuh dalam ±16 frame, lebih cepat dari VO yang pelan; tanda tanya yang menyusul mengikuti VO. Kalau mau caption ikut VO, tambahkan prop `stagger` opsional (default 4) di `CaptionBox` (belum dilakukan karena komponen bersama).
+- S3: papan info sengaja tanpa teks. Tiga slot kosong = pesan "Kosong". Kepala papan biru tanpa tulisan.
+- S3: Calon Klien berbalik lewat menghadap kamera (dua kali), supaya wajahnya terlihat saat bereaksi; arah putar ditentukan oleh urutan nilai di `clientRotY3`.
 - Warna `Person3D` (kemeja biru, celana `COLORS.doorSlab`, rambut navy+putih 30%) adalah campuran palet konsep; pilihan ini asumsi supaya tokoh terbaca di depan gedung navy.
 - Logo di watermark tidak punya lingkaran latar; di scene 7-8 bagian navy logo bisa kurang terlihat di atas latar navy.
