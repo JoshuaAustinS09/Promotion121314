@@ -57,9 +57,12 @@ const WINDOWS: [number, number][] = (() => {
   return w;
 })();
 
-const Windows: React.FC = () => {
+const Windows: React.FC<{lit?: number}> = ({lit = 0}) => {
+  const frame = useCurrentFrame();
   const ref = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const colorObj = useMemo(() => new THREE.Color(), []);
+
   useLayoutEffect(() => {
     const mesh = ref.current;
     if (!mesh) return;
@@ -67,68 +70,113 @@ const Windows: React.FC = () => {
       dummy.position.set(x, y, 0.03);
       dummy.updateMatrix();
       mesh.setMatrixAt(i, dummy.matrix);
+      if (lit > 0) {
+        // Jendela menyala bergantian
+        const wave = Math.max(0, Math.min(1, lit * 1.6 - (i % 7) * 0.1));
+        const glow = wave * (0.85 + 0.15 * Math.sin(frame / 10 + i));
+        colorObj.set(mixHex(COLORS.windowDark, COLORS.white, glow * 0.85));
+      } else {
+        colorObj.set(COLORS.windowDark);
+      }
+      mesh.setColorAt(i, colorObj);
     });
     mesh.instanceMatrix.needsUpdate = true;
-  }, [dummy]);
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+  }, [dummy, colorObj, lit, frame]);
+
   return (
     <instancedMesh ref={ref} args={[undefined, undefined, WINDOWS.length]} frustumCulled={false}>
       <boxGeometry args={[0.9, 1.0, 0.06]} />
-      <meshStandardMaterial color={COLORS.windowDark} />
+      <meshStandardMaterial color={lit > 0 ? "#FFFFFF" : COLORS.windowDark} emissive={lit > 0 ? COLORS.blue : "#000000"} emissiveIntensity={lit * 0.25} />
     </instancedMesh>
   );
 };
 
-type BuildingProps = {doorHits?: readonly number[]};
+type BuildingProps = {doorHits?: readonly number[]; split?: number; windowsLit?: number};
 
-export const Building: React.FC<BuildingProps> = ({doorHits = DOOR_HITS}) => (
-  <group>
-    {/* badan: blok tengah + dua sayap */}
-    <mesh position={[0, 3.6, -4]} castShadow receiveShadow>
-      <boxGeometry args={[8, 7.2, 8]} />
-      <meshStandardMaterial color={COLORS.facade} />
-    </mesh>
-    <mesh position={[-6.5, 2.5, -3.5]} castShadow receiveShadow>
-      <boxGeometry args={[5, 5, 7]} />
-      <meshStandardMaterial color={COLORS.facade} />
-    </mesh>
-    <mesh position={[6.5, 2.5, -3.5]} castShadow receiveShadow>
-      <boxGeometry args={[5, 5, 7]} />
-      <meshStandardMaterial color={COLORS.facade} />
-    </mesh>
-    {/* lis atap */}
-    <mesh position={[0, 7.35, -3.7]} castShadow>
-      <boxGeometry args={[8.6, 0.3, 8.6]} />
-      <meshStandardMaterial color={COLORS.trim} />
-    </mesh>
-    {[-6.5, 6.5].map((x) => (
-      <mesh key={x} position={[x, 5.125, -3.4]} castShadow>
-        <boxGeometry args={[5.4, 0.25, 7.4]} />
+export const Building: React.FC<BuildingProps> = ({doorHits = DOOR_HITS, split = 0, windowsLit = 0}) => {
+  const slide = split * 4.2;
+  return (
+    <group>
+      {/* Sayap kiri + separuh tengah (geser ke kiri saat split > 0) */}
+      <group position={[-slide, 0, 0]}>
+        <mesh position={[-2, 3.6, -4]} castShadow receiveShadow>
+          <boxGeometry args={[4, 7.2, 8]} />
+          <meshStandardMaterial color={COLORS.facade} />
+        </mesh>
+        <mesh position={[-6.5, 2.5, -3.5]} castShadow receiveShadow>
+          <boxGeometry args={[5, 5, 7]} />
+          <meshStandardMaterial color={COLORS.facade} />
+        </mesh>
+        <mesh position={[-2.15, 7.35, -3.7]} castShadow>
+          <boxGeometry args={[4.3, 0.3, 8.6]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        <mesh position={[-6.5, 5.125, -3.4]} castShadow>
+          <boxGeometry args={[5.4, 0.25, 7.4]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        <mesh position={[-2.2, 4.1, 0.9]} castShadow receiveShadow>
+          <boxGeometry args={[4.4, 0.25, 2.0]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        {[-4, -1.3].map((x) => (
+          <mesh key={x} position={[x, 2.2, 1.4]} castShadow>
+            <cylinderGeometry args={[0.13, 0.13, 3.7, 8]} />
+            <meshStandardMaterial color={COLORS.trim} />
+          </mesh>
+        ))}
+        <Door x={DOOR_X[0]} hit={doorHits[0] ?? 0} />
+      </group>
+
+      {/* Sayap kanan + separuh tengah (geser ke kanan saat split > 0) */}
+      <group position={[slide, 0, 0]}>
+        <mesh position={[2, 3.6, -4]} castShadow receiveShadow>
+          <boxGeometry args={[4, 7.2, 8]} />
+          <meshStandardMaterial color={COLORS.facade} />
+        </mesh>
+        <mesh position={[6.5, 2.5, -3.5]} castShadow receiveShadow>
+          <boxGeometry args={[5, 5, 7]} />
+          <meshStandardMaterial color={COLORS.facade} />
+        </mesh>
+        <mesh position={[2.15, 7.35, -3.7]} castShadow>
+          <boxGeometry args={[4.3, 0.3, 8.6]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        <mesh position={[6.5, 5.125, -3.4]} castShadow>
+          <boxGeometry args={[5.4, 0.25, 7.4]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        <mesh position={[2.2, 4.1, 0.9]} castShadow receiveShadow>
+          <boxGeometry args={[4.4, 0.25, 2.0]} />
+          <meshStandardMaterial color={COLORS.trim} />
+        </mesh>
+        {[1.3, 4].map((x) => (
+          <mesh key={x} position={[x, 2.2, 1.4]} castShadow>
+            <cylinderGeometry args={[0.13, 0.13, 3.7, 8]} />
+            <meshStandardMaterial color={COLORS.trim} />
+          </mesh>
+        ))}
+        <Door x={DOOR_X[2]} hit={doorHits[2] ?? 0} />
+      </group>
+
+      {/* Pintu tengah ikut bergeser ke kiri saat terbelah */}
+      <group position={[-slide, 0, 0]}>
+        <Door x={DOOR_X[1]} hit={doorHits[1] ?? 0} />
+      </group>
+
+      {/* Tangga tetap di tempat sebagai lantai jalan masuk */}
+      <mesh position={[0, 0.15, 1.2]} castShadow receiveShadow>
+        <boxGeometry args={[9.5, 0.3, 2.4]} />
         <meshStandardMaterial color={COLORS.trim} />
       </mesh>
-    ))}
-    {/* tangga */}
-    <mesh position={[0, 0.15, 1.2]} castShadow receiveShadow>
-      <boxGeometry args={[9.5, 0.3, 2.4]} />
-      <meshStandardMaterial color={COLORS.trim} />
-    </mesh>
-    <mesh position={[0, 0.075, 1.5]} receiveShadow>
-      <boxGeometry args={[10.5, 0.15, 3.0]} />
-      <meshStandardMaterial color={COLORS.trim} />
-    </mesh>
-    {/* kanopi + pilar */}
-    <mesh position={[0, 4.1, 0.9]} castShadow receiveShadow>
-      <boxGeometry args={[8.8, 0.25, 2.0]} />
-      <meshStandardMaterial color={COLORS.trim} />
-    </mesh>
-    {[-4, -1.3, 1.3, 4].map((x) => (
-      <mesh key={x} position={[x, 2.2, 1.4]} castShadow>
-        <cylinderGeometry args={[0.13, 0.13, 3.7, 8]} />
+      <mesh position={[0, 0.075, 1.5]} receiveShadow>
+        <boxGeometry args={[10.5, 0.15, 3.0]} />
         <meshStandardMaterial color={COLORS.trim} />
       </mesh>
-    ))}
-    <Windows />
-    {DOOR_X.map((x, i) => (
-      <Door key={x} x={x} hit={doorHits[i] ?? 0} />
-    ))}
-  </group>
-);
+
+      {/* Jendela: tetap statis di S1-S4 (split=0), ikut terbelah saat split>0 */}
+      {split === 0 ? <Windows lit={windowsLit} /> : null}
+    </group>
+  );
+};

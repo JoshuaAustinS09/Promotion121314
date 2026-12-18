@@ -1,0 +1,45 @@
+import {Easing} from "remotion";
+import type {CamPose} from "./CameraRig";
+import {CAMERA_FOV, deg} from "./world";
+import {S5_CAM_TO} from "./worldS5";
+import {HEIGHT, WIDTH} from "../scenes";
+
+// Semua konstanta S6 (18-21 dtk, frame global 540-630, lokal 0-90).
+export const S6_CAM_FROM: CamPose = S5_CAM_TO;
+export const S6_CAM_TO: CamPose = {pos: [0.3, 2.4, 10.2], pitch: deg(3.0), yaw: deg(-2)};
+export const S6_CAM_DURATION = 90;
+export const S6_CAM_EASE = Easing.inOut(Easing.cubic);
+
+export const PHONE_SIZE = {w: 1.48, h: 3.05, d: 0.14} as const;
+export const PHONE_TARGET = {x: 2.65, y: 2.55, z: 2.2} as const;
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+
+export const camPoseAt6 = (f: number) => {
+  const t = S6_CAM_EASE(clamp01(f / S6_CAM_DURATION));
+  const lerp = (a: number, b: number) => a + (b - a) * t;
+  return {
+    pos: [
+      lerp(S6_CAM_FROM.pos[0], S6_CAM_TO.pos[0]),
+      lerp(S6_CAM_FROM.pos[1], S6_CAM_TO.pos[1]),
+      lerp(S6_CAM_FROM.pos[2], S6_CAM_TO.pos[2]),
+    ] as [number, number, number],
+    pitch: lerp(S6_CAM_FROM.pitch, S6_CAM_TO.pitch),
+    yaw: lerp(S6_CAM_FROM.yaw ?? 0, S6_CAM_TO.yaw ?? 0),
+  };
+};
+
+// Proyeksi titik dunia 3D -> koordinat piksel 1920x1080 pada frame lokal f (S6).
+export const projectToScreen6 = (p: [number, number, number], f: number) => {
+  const {pos, pitch, yaw} = camPoseAt6(f);
+  const d = [p[0] - pos[0], p[1] - pos[1], p[2] - pos[2]];
+  const fwd = [-Math.cos(pitch) * Math.sin(yaw), Math.sin(pitch), -Math.cos(pitch) * Math.cos(yaw)];
+  const right = [Math.cos(yaw), 0, -Math.sin(yaw)];
+  const up = [Math.sin(pitch) * Math.sin(yaw), Math.cos(pitch), Math.sin(pitch) * Math.cos(yaw)];
+  const dot = (a: number[], b: number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const depth = dot(d, fwd);
+  const th = Math.tan((CAMERA_FOV / 2) * (Math.PI / 180));
+  const nx = dot(d, right) / (depth * th * (WIDTH / HEIGHT));
+  const ny = dot(d, up) / (depth * th);
+  return {x: ((nx + 1) / 2) * WIDTH, y: ((1 - ny) / 2) * HEIGHT};
+};
