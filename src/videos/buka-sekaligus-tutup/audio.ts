@@ -1,12 +1,12 @@
 import type { AudioCue, AudioEnabled } from "../../siteworthy-kit/AudioLayer";
 import { scenes } from "./scenes";
 
-// false dulu supaya preview jalan tanpa file audio. Ubah ke true kalau file sudah ada di public/.
-export const audioEnabled: AudioEnabled = { vo: false, sfx: true, music: false };
+// VO dan SFX sudah ada di public/.
+export const audioEnabled: AudioEnabled = { vo: true, sfx: true, music: false };
 
 export const voCues: AudioCue[] = Object.values(scenes).map((s, i) => ({
-  id: `vo-0${i + 1}`,
-  file: `vo/vo-0${i + 1}.wav`,
+  id: `scene-0${i + 1}`,
+  file: `vo/scene-0${i + 1}.wav`,
   from: s.from,
 }));
 
