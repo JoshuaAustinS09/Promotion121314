@@ -1,6 +1,6 @@
 # HANDOFF: Gedung Tanpa Pintu (siteworthy-remotion)
 
-Terakhir diperbarui: setelah pengiriman kerangka awal (scaffold). Semua scene masih placeholder.
+Terakhir diperbarui: setelah S1 (Hook) versi 3D dikirim. S2-S8 masih placeholder 2D.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill `/siteworthy-remotion`, mode lanjutan.
@@ -8,7 +8,7 @@ Terakhir diperbarui: setelah pengiriman kerangka awal (scaffold). Semua scene ma
 - Kalau kode berbeda dengan dokumen ini, kode yang menang; beri tahu Josh bedanya.
 - Jangan mengubah theme, komponen bersama, atau `siteworthy-kit/` tanpa diminta. Jangan kirim ulang kit.
 - Claude hanya menulis kode. Josh yang menjalankan dan me-render. VO, SFX, dan musik tidak dibuat Claude.
-- Kerjakan dari scene 🟡 pertama (S1), kecuali Josh minta scene lain. Gaya kerja: satu scene beserta komponennya per giliran.
+- Kerjakan dari scene 🟡 pertama (S2), kecuali Josh minta scene lain. Gaya kerja: satu scene beserta komponennya per giliran.
 - `SitoMesh.tsx` sudah dimiliki Josh (`src/components/SitoMesh.tsx` menurut konsep). Minta file itu diunggah sebelum memakainya, jangan ditulis ulang.
 
 ## 2. Konsep lengkap (disalin utuh)
@@ -182,6 +182,7 @@ src/components/SitoMesh.tsx    (kode Sito yang sudah ada)
 - Latar per scene: `sceneBg` di `theme.ts` (S1-4 surface, S5-6 bg putih, S7-8 navy).
 - Font: Manrope 800 (hook, harga), Inter 400 (label) dan 600 (caption, tombol), lewat `@remotion/google-fonts`.
 - Ukuran teks: hook 130, caption 64, harga utama 170, harga kedua 90, label 32, CTA 96.
+- S1 3D: kamera FOV 45, dolly (0,1.6,23) → (0,1.7,18.5) dengan pitch 14° → 17° (easing out quad), shake di f0 (boom) dan tiap hantaman pintu. Gedung 18 lebar × 7,5 tinggi; puncak gedung dihitung berada ±49% tinggi layar dan teks hook (paddingTop 160 px) berakhir ±41%, jadi teks navy tidak menimpa gedung navy. Pohon memakai biru gelap (turunan primary/navy) karena konsep tidak punya hijau. Warna 3D turunan = campuran dua warna konsep.
 - Gaya motion: tegas/impact untuk hook (pop 1 → 1.08), easing halus `Easing.out(Easing.cubic)` untuk kartu dan bingkai, stagger per kata pada caption (4 frame), glow hanya di tombol CTA. Tanpa parallax di placeholder.
 - Watermark: `components/WatermarkWide.tsx` (versi landscape dari kit; tinta putih mulai frame 630 karena S7-8 latar navy). Berada di luar `Sequence`.
 - Audio lewat `AudioLayer` kit; VO `vo/s1..s8.mp3`, SFX `sfx/01..10`, musik nonaktif.
@@ -192,7 +193,7 @@ src/components/SitoMesh.tsx    (kode Sito yang sudah ada)
 ## 4. Tabel status scene
 | # | File | Frame mulai | Durasi | Isi singkat | Status |
 |---|---|---|---|---|---|
-| 1 | `scenes/SceneHook.tsx` | 0 | 90 | Hook teks (pop 1→1.08), 3D gedung belum | 🟡 teks jadi, 3D belum |
+| 1 | `scenes/SceneHook.tsx` | 0 | 90 | Hook 3D: gedung, kamera dolly+shake, 3 pintu tertutup + debu, dunia hidup, teks HTML di langit | ✅ dikirim (belum diverifikasi render) |
 | 2 | `scenes/SceneTidakBisaMasuk.tsx` | 90 | 90 | Caption "Tidak bisa masuk." | 🟡 caption jadi, 3D belum |
 | 3 | `scenes/SceneKosong.tsx` | 180 | 90 | Caption "Layanan? Harga? Kontak?" | 🟡 caption jadi, 3D belum |
 | 4 | `scenes/SceneSitoMuncul.tsx` | 270 | 105 | Gelombang biru 2D + caption "Siteworthy" | 🟡 Sito 3D belum |
@@ -201,7 +202,7 @@ src/components/SitoMesh.tsx    (kode Sito yang sudah ada)
 | 7 | `scenes/SceneHarga.tsx` | 630 | 180 | Dua kartu harga 2D, angka naik, teks lengkap | 🟡 kartu 3D belum |
 | 8 | `scenes/SceneCta.tsx` | 810 | 90 | Tombol "DM SITEWORTHY" berdenyut + glow | 🟡 pintu/Sito 3D belum |
 
-Belum diverifikasi: Claude tidak menjalankan `npm run dev`, jadi belum ada konfirmasi bahwa kode terkompilasi di proyek Josh.
+Belum diverifikasi: Claude tidak menjalankan `npm run dev`/render, jadi belum ada konfirmasi bahwa kode terkompilasi dan bahwa komposisi S1 (teks vs puncak gedung) terlihat seperti hitungan. Hitungan proyeksi kamera ada di komentar `world.ts`.
 
 ## 5. Yang sudah dibuat
 | File | Fungsi |
@@ -221,9 +222,16 @@ Belum diverifikasi: Claude tidak menjalankan `npm run dev`, jadi belum ada konfi
 | `.../components/VideoFrame.tsx` | props `{src, trimBefore, width, height, radius?, bezel?}`; pengganti sementara Screen3D |
 | `.../components/DemoLabel.tsx` | tanpa props; label "Contoh demo. Fitur mengikuti paket." (S5-6) |
 | `.../components/WatermarkWide.tsx` | props `{logoFile, ringText?, size?, darkFrom?, opacity?}` |
-| `.../scenes/Scene*.tsx` | 8 scene placeholder (lihat tabel status). Komentar di tiap file memuat visual 3D yang harus dibangun, VO, dan SFX scene itu |
+| `.../scenes/SceneHook.tsx` | S1 3D (ThreeCanvas + teks HTML di atasnya) |
+| `.../scenes/Scene*.tsx` (S2-S8) | scene placeholder 2D. Komentar di tiap file memuat visual 3D yang harus dibangun, VO, dan SFX scene itu |
+| `.../components/palette3d.ts` | `COLORS` (warna 3D turunan palet konsep), `mixHex(a,b,t)`. Jangan pakai `useTheme()` di dalam `ThreeCanvas` |
+| `.../components/world.ts` | `deg`, `DOOR_X`, `DOOR_HITS` (frame lokal S1: 16, 28, 40), `HOOK_CAM_FROM/TO`, `CAMERA_FOV` (45) |
+| `.../components/CameraRig.tsx` | props `{from, to, duration, start?, easing?, shakes?}`; tipe `CamPose {pos, pitch, yaw?}`, `Shake {frame, amp, decay?}`. Dipakai ulang di scene 3D lain |
+| `.../components/DustBurst.tsx` | props `{at, start, seed, count?}`; semburan debu (instancedMesh) |
+| `.../components/Building.tsx` | props `{doorHits?}`; blok tengah + 2 sayap, tangga, kanopi, pilar, 22 jendela (instanced), 3 `Door` (tenggelam ke tembok, bingkai tertinggal). Belum ada jendela menyala (untuk S5) |
+| `.../components/Props.tsx` | `SceneLights`, `Ground`, `Trees` (instanced, goyang), `Clouds`, `Birds`, `Cars` |
 
-Komponen yang disebut konsep tapi BELUM dibuat: `Building`, `Person3D`, `Screen3D`, `PriceCard3D`, `CameraRig`, `Props` (pohon, awan, burung, orang, mobil, konfeti). Ini daftar kerja berikutnya.
+Komponen yang disebut konsep tapi BELUM dibuat: `Person3D`, `Screen3D`, `PriceCard3D`, konfeti kubus biru (S8), orang low-poly berjalan di trotoar (S2 akan lewat `Person3D`), jendela menyala bergantian setelah frame 375 (global) di `Building`.
 
 ## 6. Aset dan audio
 | Path (public/) | Frame mulai | Status |
@@ -236,8 +244,8 @@ Komponen yang disebut konsep tapi BELUM dibuat: `Building`, `Person3D`, `Screen3
 | `sfx/01-boom` … `10-click` (.mp3) | 0, 15, 135, 180, 270, 375, 420, 540, 630, 825 | dibuat Josh sendiri, status belum diketahui |
 
 ## 7. Sisa pekerjaan (berurutan)
-1. **Langkah berikutnya yang paling spesifik:** S1 (Hook) versi 3D: `Building` (gedung megah, pintu lenyap berurutan + debu), `CameraRig` (dolly maju + shake), `Props` dasar (langit, awan), teks hook tetap sebagai HTML di atas `ThreeCanvas`. Untuk S1 bagian yang kurang persis: seluruh latar 3D di belakang teks hook; teks hook jangan sampai tertutup bangunan navy (teks juga navy).
-2. S2: `Person3D` (Calon Klien) berjalan, menabrak tembok, mundur.
+1. **Langkah berikutnya yang paling spesifik:** S2 (Tidak bisa masuk): `Person3D` (low-poly, dipakai juga untuk Pemilik Bisnis) berjalan menuju gedung, menabrak tembok (SFX 03-bonk global f135 = lokal f45), mundur. Lanjutkan dunia S1: kamera S2 mulai dari pose akhir S1 (`HOOK_CAM_TO`), dan gedung kini punya pintu yang sudah tertutup (di S2 pakai `doorHits` bernilai 0 supaya pintu langsung tertutup). Sinkronkan gerak awan/pohon/burung dengan offset frame global (komponen Props memakai frame lokal, jadi beri prop `frameOffset` kalau perlu mulus antar scene).
+2. Tunggu feedback Josh soal tampilan S1 (komposisi teks vs gedung, timing hantaman pintu vs `02-doors.mp3`).
 3. S3: tanda tanya 3D, papan info kosong, Calon Klien berbalik.
 4. S4: Sito jatuh (pakai `SitoMesh.tsx` milik Josh), gelombang biru, Calon Klien menoleh.
 5. S5: tembok terbelah, interior menyala, `Screen3D` laptop dengan video demo, Calon Klien masuk.
@@ -256,4 +264,7 @@ Komponen yang disebut konsep tapi BELUM dibuat: `Building`, `Person3D`, `Screen3
 - Klip demo hanya terpakai ±8,5 dtk (desktop) dan ±3 dtk (mobile) pada timeline sekarang.
 - Kalau Remotion Josh di bawah 4.0.319, ganti `trimBefore` jadi `startFrom` di `VideoFrame.tsx`.
 - Efek berat: hanya satu `drop-shadow` (tombol CTA) dan beberapa `boxShadow` statis. Aman untuk GTX 1650 Ti.
+- S1: angka kamera dan frame hantaman pintu (16, 28, 40) adalah hitungan/tebakan, belum dilihat hasil render. Kalau komposisi meleset, ubah `HOOK_CAM_*` dan `DOOR_HITS` di `components/world.ts`.
+- S1: jalan dan mobil keluar dari frame di paruh akhir karena kamera mendongak. Disengaja (fokus ke gedung).
+- Paket baru: `npx remotion add three` + `@types/three` (untuk 3D).
 - Logo di watermark tidak punya lingkaran latar; di scene 7-8 bagian navy logo bisa kurang terlihat di atas latar navy.
