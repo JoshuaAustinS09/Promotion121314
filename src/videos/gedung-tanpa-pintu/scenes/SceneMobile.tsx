@@ -35,6 +35,9 @@ export const SceneMobile: React.FC = () => {
   const laptopX = interpolate(slide, [0, 1], [LAPTOP_POS.x, -0.45]);
   const laptopScale = interpolate(slide, [0, 1], [1, 0.82]);
 
+  // Transisi halus ke latar navy S7 di 14 frame terakhir (f76-90)
+  const toNavy = interpolate(frame, [76, 90], [0, 1], {...clamp, easing: Easing.inOut(Easing.cubic)});
+
   // Sito di sisi kiri tetap memantul ceria
   const sitoHop = Math.abs(Math.sin(frame / 10)) * 0.14;
   const p = (frame + 20) % 68;
@@ -101,6 +104,11 @@ export const SceneMobile: React.FC = () => {
 
       <CaptionBox text="Rapi di HP." delay={6} />
       <DemoLabel />
+
+      {/* Tirai navy transisi halus menuju S7 (#101F38) */}
+      {toNavy > 0.01 ? (
+        <AbsoluteFill style={{backgroundColor: sceneBg.harga, opacity: toNavy, pointerEvents: "none"}} />
+      ) : null}
     </AbsoluteFill>
   );
 };
