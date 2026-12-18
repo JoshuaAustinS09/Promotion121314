@@ -54,8 +54,8 @@ export const Ground: React.FC = () => (
 );
 
 // Pohon low-poly bergoyang (instancedMesh: satu draw call untuk batang, satu untuk tajuk).
-export const Trees: React.FC<{count?: number}> = ({count = 26}) => {
-  const frame = useCurrentFrame();
+export const Trees: React.FC<{count?: number; frameOffset?: number}> = ({count = 26, frameOffset = 0}) => {
+  const frame = useCurrentFrame() + frameOffset;
   const trunks = useRef<THREE.InstancedMesh>(null);
   const crowns = useRef<THREE.InstancedMesh>(null);
   const dummy = useMemo(() => new THREE.Object3D(), []);
@@ -122,8 +122,8 @@ export const Trees: React.FC<{count?: number}> = ({count = 26}) => {
 };
 
 // Awan melayang pelan dari kiri ke kanan (tanpa kabut supaya tidak lenyap di kejauhan).
-export const Clouds: React.FC<{count?: number}> = ({count = 8}) => {
-  const frame = useCurrentFrame();
+export const Clouds: React.FC<{count?: number; frameOffset?: number}> = ({count = 8, frameOffset = 0}) => {
+  const frame = useCurrentFrame() + frameOffset;
   const clouds = useMemo(
     () =>
       Array.from({length: count}, (_, i) => ({
@@ -160,8 +160,8 @@ export const Clouds: React.FC<{count?: number}> = ({count = 8}) => {
 };
 
 // Burung kecil (dua sayap bentuk V) melintas sambil mengepak.
-export const Birds: React.FC<{count?: number}> = ({count = 4}) => {
-  const frame = useCurrentFrame();
+export const Birds: React.FC<{count?: number; frameOffset?: number}> = ({count = 4, frameOffset = 0}) => {
+  const frame = useCurrentFrame() + frameOffset;
   const birds = useMemo(
     () =>
       Array.from({length: count}, (_, i) => ({
@@ -198,10 +198,10 @@ export const Birds: React.FC<{count?: number}> = ({count = 4}) => {
   );
 };
 
-type CarProps = {z: number; dir: 1 | -1; speed: number; x0: number; color: string};
+type CarProps = {z: number; dir: 1 | -1; speed: number; x0: number; color: string; frameOffset?: number};
 
-const Car: React.FC<CarProps> = ({z, dir, speed, x0, color}) => {
-  const frame = useCurrentFrame();
+const Car: React.FC<CarProps> = ({z, dir, speed, x0, color, frameOffset = 0}) => {
+  const frame = useCurrentFrame() + frameOffset;
   const x = ((((x0 + dir * speed * frame + 45) % 90) + 90) % 90) - 45;
   return (
     <group position={[x, 0, z]} rotation={[0, dir === 1 ? 0 : Math.PI, 0]}>
@@ -226,9 +226,9 @@ const Car: React.FC<CarProps> = ({z, dir, speed, x0, color}) => {
 };
 
 // Dua mobil kotak lewat di jalan (satu tiap arah).
-export const Cars: React.FC = () => (
+export const Cars: React.FC<{frameOffset?: number}> = ({frameOffset = 0}) => (
   <group>
-    <Car z={6.8} dir={1} speed={0.16} x0={-8} color={COLORS.blue} />
-    <Car z={9.2} dir={-1} speed={0.13} x0={8} color={COLORS.white} />
+    <Car z={6.8} dir={1} speed={0.16} x0={-8} color={COLORS.blue} frameOffset={frameOffset} />
+    <Car z={9.2} dir={-1} speed={0.13} x0={8} color={COLORS.white} frameOffset={frameOffset} />
   </group>
 );
