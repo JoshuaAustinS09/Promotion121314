@@ -1,0 +1,377 @@
+# HANDOFF: Delapan Detik (Remotion)
+
+Terakhir diperbarui: setelah pengiriman scaffold (struktur, theme, composition, Root, index, 9 scene placeholder).
+
+## 1. Instruksi untuk Claude penerus
+- Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
+- Baca file ini dan `src/` terbaru **sebelum** menulis kode. Kalau Josh belum mengunggah zip `src/` terbaru, **minta dulu**. Jangan merekonstruksi dari ingatan.
+- Jangan mengubah scene ✅, theme, atau komponen bersama tanpa diminta. Jangan kirim ulang kit.
+- Jangan menjalankan render/npm di server. Jangan membuat VO, SFX, atau musik (Josh membuat sendiri).
+- Gaya jawab: Indonesia santai ("bro"), emoji, penjelasan dengan analogi.
+- Kerjakan mulai dari 🟡/⬜ pertama kecuali Josh minta scene lain. Setelah selesai, kirim kode + HANDOFF yang diperbarui.
+
+## 2. Konsep lengkap (disalin utuh)
+
+# 🎬 Delapan Detik — Paket Produksi Lengkap (Siteworthy)
+
+---
+
+## 1. Ringkasan
+
+| Item | Isi |
+|---|---|
+| **Judul** | Delapan Detik |
+| **Tujuan** | Dapat klien (hardselling) + naikkan followers |
+| **Durasi** | 30 detik = **900 frame** @ 30 fps |
+| **Rasio** | Landscape 16:9 (1920×1080) |
+| **Penawaran** | **Landing Page, mulai Rp500.000, 7 hari, revisi 1x** |
+| **CTA** | "DM Siteworthy" (besar, diucapkan, tampil 4 detik) |
+| **Karakter** | **Sito** (3D) dan **CEO** (2D, tanpa nama, dibuat seolah 3D) |
+| **Jenis hook** | Angka janggal + mulai dari akhir |
+
+**Perubahan dari ide awal:**
+- Payoff diganti dari Business Website menjadi **Landing Page**.
+- Pemilik bisnis **tidak dinamai**, cukup disebut **"CEO"**. Calon klien juga tanpa nama.
+- Environment dibuat **hidup** (lalu lintas, awan, bayangan bergeser, daun bergoyang) dengan **warna realistis** seperti kota di pagi hari. Palet lama (Coral/Plum) dibuang.
+
+**Asumsi (bisa Josh tolak):**
+1. Karena hardselling, Siteworthy baru muncul di **detik 16.0**, bukan 3-5 detik terakhir. 3 detik pertama tetap bersih dari unsur iklan.
+2. Cerita **fiktif**, dan angka "Rp2 miliar" hanya ilustrasi. Jangan dibingkai sebagai kisah klien nyata.
+3. Tidak ada klaim hasil pasti dan tidak ada klaim "slot terbatas".
+4. Font tetap font brand (Manrope + Inter), ukuran dibesarkan.
+
+---
+
+## 2. Hook detik 0
+
+**Teks di layar (frame 0, langsung penuh, tanpa fade):** `8 detik. Kontrak Rp2 miliar pindah.` (6 kata)
+
+**Visual frame 0:** kamera terbang cepat menyusuri jalan di antara gedung kaca pagi hari. Angka **"8" 3D raksasa** di tengah sudah retak dan serpihannya berhamburan. Selembar **kontrak 3D** (kertas putih krem + segel merah) melesat dari gedung kiri ke gedung kanan. Mobil, awan, dan bayangan sudah bergerak sejak frame 0.
+
+**Kenapa menghentikan scroll:**
+- **Angka janggal:** "8 detik" bertabrakan dengan "Rp2 miliar", jadi otak langsung bertanya "kok bisa secepat itu?".
+- **Mulai dari akhir:** penonton melihat akibatnya (kontrak pindah) tapi sebabnya disembunyikan.
+- Bisa dipahami **tanpa suara**, dan ada gerakan besar di frame 0.
+- VO dramatis mulai di **frame 0** dan menceritakan persis yang terjadi di layar.
+
+---
+
+## 3. Peta rantai penasaran
+
+| Loop | Pertanyaan | Dibuka | Ditutup |
+|---|---|---|---|
+| L1 | Kok kontrak Rp2 miliar bisa pindah dalam 8 detik? | 0.0 dtk | 16.0 dtk (hitung mundur habis, kontrak mendarat) |
+| L2 | CEO yakin menang, lalu kenapa kalah? | 2.5 dtk | 14.0 dtk |
+| L3 | Calon klien mencari apa, dan ketemu apa? | 5.5 dtk | 8.0-12.0 dtk |
+| L4 | Dalam sisa waktu itu, ia pilih siapa? | 8.0 dtk | 12.0-16.0 dtk |
+| L5 | Apa bedanya perusahaan yang menang? | 12.0 dtk | 14.0 dtk ("bukti") |
+| L6 | Bagaimana caranya punya bukti itu? | 14.0 dtk | 16.0 dtk (Siteworthy muncul) |
+| L7 | Berapa harganya dan berapa lama? | 16.0 dtk | 19.5-26.0 dtk |
+
+Tidak ada detik yang kosong tanpa loop terbuka. Hitung mundur **8 → 0 berjalan dari detik 8.0 sampai 16.0** sebagai "jam pasir" yang menahan penonton.
+
+---
+
+## 4. Scene breakdown (900 frame)
+
+| Scene | Detik | Frame (30fps) | Visual (2D/3D) | Teks di layar | VO | Pertanyaan di kepala penonton | SFX |
+|---|---|---|---|---|---|---|---|
+| **S1 Hook** | 0.0-2.5 | 0-75 (75) | **3D:** kota pagi, angka "8" retak, kontrak melesat antar gedung | "8 detik. Kontrak Rp2 miliar pindah." | "Delapan detik. Kontrak pindah." | Kok bisa 8 detik? | #1, #2, #3 |
+| **S2 CEO yakin** | 2.5-5.5 | 75-165 (90) | **3D:** ruang rapat berjendela kota. **2D fake-3D:** CEO di kursi, mengetuk meja, melirik jam. Kursi tamu kosong | "CEO ini yakin menang." + chip kecil "Proposal terlengkap" | "CEO ini yakin menang." | Kalau yakin menang, kenapa kalah? | #4 |
+| **S3 Mencari** | 5.5-8.0 | 165-240 (75) | **3D:** kamera turun ke depan lobi kaca. Ponsel 3D melayang, kolom pencarian mengetik | "Calon klien mencari perusahaannya." | "Calon klien mencari perusahaannya." | Ketemu apa? | #5 |
+| **S4 Hasil kosong** | 8.0-12.0 | 240-360 (120) | **3D:** ponsel miring, layar menampilkan satu kartu "akun lama" dan halaman kosong. **2D fake-3D:** angka hitung mundur **8 → 4** | "Hanya akun lama. Dua tahun tanpa kabar." | "Hanya akun lama. Dua tahun tanpa kabar." | Lalu ia pilih siapa? Sisa waktunya berapa? | #6 (tick x4), #7 |
+| **S5 Twist** | 12.0-16.0 | 360-480 (120) | **2D fake-3D:** hitung mundur **4 → 0**, tiga kartu ✓ (Layanan, Portofolio, Kontak) menyala satu per satu. **3D:** kontrak meluncur melintasi kota dan mendarat di gedung seberang saat angka 0. CEO 2D menunduk di sudut (1 detik terakhir) | "Bukan harga. Bukan kualitas. Tapi **bukti**." | "Bukan harga. Bukan kualitas. Tapi bukti." | Gimana caranya punya bukti itu? | #6 (tick x4), #8, #9 |
+| **P1 Reveal** | 16.0-19.5 | 480-585 (105) | **3D:** Sito melompat masuk ke kota yang sama. **2D:** logo Siteworthy (muncul pertama kali) | "Siteworthy" + "Bisnis Anda mudah dicek." | "Siteworthy membuat bisnis Anda mudah dicek." | Apa yang ditawarkan? Berapa? | #10 |
+| **P2 Harga** | 19.5-23.0 | 585-690 (105) | **2D fake-3D:** kartu "Landing Page" melayang miring, harga besar. **3D:** Sito menunjuk kartu | "Landing Page" + "Mulai **Rp500.000**" | "Landing Page, mulai lima ratus ribu." | Butuh waktu berapa lama? | #11 |
+| **P3 Jaminan** | 23.0-26.0 | 690-780 (90) | **2D fake-3D:** dua chip "7 hari" dan "Revisi 1x" pop. **3D:** Sito mengacungkan jempol | "**7 hari**" + "**Revisi 1x**" | "Tujuh hari. Revisi satu kali." | Gimana mulainya? | #12 |
+| **CTA** | 26.0-30.0 | 780-900 (120) | **2D fake-3D:** panel + tombol biru besar. **3D:** Sito menunjuk tombol. Kota tetap bergerak, di-blur ringan | "**DM Siteworthy**" + tombol "Kirim DM Sekarang" | "Bisnis Anda mudah dicek? DM Siteworthy sekarang." | (semua loop tertutup) | #13, #14 |
+
+**Cek total:** 75+90+75+120+120+105+105+90+120 = **900 frame** ✅ (30.0 detik)
+
+**Cek tes "bukan iklan" (0-16 dtk):** tidak ada logo, kata "website", "Siteworthy", harga layanan, "DM", atau mockup halaman. Kartu ✓ di S5 sengaja berupa kartu abstrak, bukan tampilan website.
+
+---
+
+## 5. Tipografi dan teks (landscape 1920×1080)
+
+| Jenis teks | Font | Ukuran | Warna | Animasi |
+|---|---|---|---|---|
+| Hook (S1) | Manrope ExtraBold 800 | 130-150 px, 2 baris | Navy `#101F38` di atas panel kaca putih 85% | **Langsung penuh di frame 0.** Setelah itu hanya pop kecil 1.0 → 1.06 → 1.0 |
+| Headline scene | Manrope ExtraBold | 110-130 px | Navy (di atas panel putih) atau putih + bayangan lembut (di atas gelap) | Muncul per kata, `spring` ringan |
+| Kata penekanan ("bukti") | Manrope ExtraBold | 140-160 px | Electric Blue `#0755E8` | Scale pop |
+| Hitung mundur 8→0 | Manrope ExtraBold | 380-420 px | Putih dengan bayangan berlapis. **3 detik terakhir berubah merah sinyal `#E5322D`** | Flip kecil tiap detik, getar halus di 3-2-1 |
+| Caption / subtitle | Inter SemiBold 600 | 60-72 px | Mengikuti kontras latar | Sinkron dengan VO |
+| Harga "Rp500.000" | Manrope ExtraBold | 220-260 px | Electric Blue di kartu putih | Slide + scale spring |
+| Chip "7 hari" / "Revisi 1x" | Manrope ExtraBold | 96 px | Putih di chip biru / navy | Pop bergantian |
+| "DM Siteworthy" | Manrope ExtraBold | 170-190 px | Navy di panel putih | Scale-in lalu tetap diam terbaca 2+ detik |
+| Tombol CTA | Inter SemiBold | 72 px | Putih di `#0755E8`, sudut membulat | Tekan (scale 0.96) di f840 |
+
+Teks selalu di tengah-bawah dan tetap di dalam area aman layar. Semua teks penting memakai **panel kaca** agar terbaca di atas environment yang ramai.
+
+---
+
+## 6. Palet dan gaya visual (realistis dan hidup)
+
+**Prinsip:** kota bisnis di **pagi hari**, hangat dan cerah. Warna mengikuti benda aslinya. Warna brand hanya dipakai di Sito, tombol CTA, dan kata penekanan, supaya Sito menonjol terhadap latar yang hangat.
+
+| Elemen | Warna | Hex |
+|---|---|---|
+| Langit (gradasi atas → horizon) | Biru muda → putih hangat | `#8EC5F0` → `#EAF4FB` |
+| Cahaya matahari | Kuning hangat | `#FFD9A0` |
+| Gedung kaca | Biru-abu kaca | `#5F8FA8` |
+| Beton dan trotoar | Abu beton | `#B9BEC4` |
+| Aspal dan marka | Abu gelap + putih | `#3A3D42` / `#F4F4F0` |
+| Pepohonan | Hijau daun | `#4E9A4E` |
+| Taksi | Kuning taksi | `#F2B705` |
+| Bus / mobil merah | Merah bata | `#C94A3F` |
+| Ruang rapat: lantai dan meja | Kayu hangat | `#A9744A` |
+| Ruang rapat: dinding | Putih tulang | `#F4F1EA` |
+| Kursi | Abu arang | `#2F3A45` |
+| Kertas kontrak | Putih krem | `#F7F5F0` |
+| Segel kontrak | Merah segel | `#B83232` |
+| Angka hitung mundur akhir | Merah sinyal | `#E5322D` |
+| **Sito** | Biru brand / Navy | `#0755E8` / `#101F38` |
+| **Tombol CTA** | Biru brand | `#0755E8` |
+
+**Cara membuat environment terasa hidup (semuanya murah dirender):**
+- **Lalu lintas:** 8-10 mobil low-poly memakai `InstancedMesh`, berjalan looping di dua lajur.
+- **Awan:** 4-5 bidang awan lembut bergeser pelan.
+- **Bayangan dan cahaya:** arah cahaya matahari bergeser sedikit sepanjang video, jadi bayangan gedung ikut merayap.
+- **Pohon dan tanaman:** goyangan halus `sin(frame)` pada daun.
+- **Lobi:** pintu putar berputar pelan.
+- **Ruang rapat:** debu halus di sinar matahari (maks. 60 partikel), kertas bergoyang tertiup AC, jarum jam bergerak.
+- **Kamera:** tidak pernah diam. Selalu ada dolly pelan atau getar tangan mikro.
+- **CEO 2D:** animasi napas, mengetuk meja, melirik jam.
+
+**Gaya:** realistis-stylized (low-poly bersih, material sederhana), bukan fotorealistis, agar ringan di GTX 1650 Ti.
+
+---
+
+## 7. Naskah VO (Google AI Studio)
+
+Gaya: **pencerita yang tegang**, bukan penyiar iklan. Pakai "Anda". Estimasi = jumlah kata × 0,4 detik + jeda. **Batas aman = durasi scene − 0,3 detik.**
+
+```
+[S1, 0.0-2.5 dtk | ±1,8 dtk | batas 2,2] (dramatis, rendah, mulai di frame 0)
+"Delapan detik. Kontrak pindah."
+
+[S2, 2.5-5.5 dtk | ±2,0 dtk | batas 2,7] (datar, sedikit ironis)
+"CEO ini yakin menang."
+
+[S3, 5.5-8.0 dtk | ±1,9 dtk | batas 2,2] (pelan, tegang)
+"Calon klien mencari perusahaannya."
+
+[S4, 8.0-12.0 dtk | ±3,1 dtk | batas 3,7] (dingin, jeda setelah titik pertama)
+"Hanya akun lama. Dua tahun tanpa kabar."
+
+[S5, 12.0-16.0 dtk | ±3,0 dtk | batas 3,7] (tegas, jeda tiap titik, tekan kata "bukti")
+"Bukan harga. Bukan kualitas. Tapi bukti."
+
+[P1, 16.0-19.5 dtk | ±2,5 dtk | batas 3,2] (nada naik, hangat, mantap)
+"Siteworthy membuat bisnis Anda mudah dicek."
+
+[P2, 19.5-23.0 dtk | ±2,6 dtk | batas 3,2] (jelas, tiap kata terdengar)
+"Landing Page, mulai lima ratus ribu."
+
+[P3, 23.0-26.0 dtk | ±2,2 dtk | batas 2,7] (cepat, yakin)
+"Tujuh hari. Revisi satu kali."
+
+[CTA, 26.0-30.0 dtk | ±3,1 dtk | batas 3,7] (mantap, perlahan di "DM Siteworthy")
+"Bisnis Anda mudah dicek? DM Siteworthy sekarang."
+```
+
+**Total:** 49 kata.
+
+**Tips supaya VO tidak melewati scene (belajar dari video sebelumnya):**
+1. Generate **per scene**, jangan satu file panjang.
+2. Cek durasi tiap file. Kalau melebihi batas, **percepat 5-10%** atau pangkas satu kata, jangan biarkan menumpuk ke scene berikutnya.
+3. Di Remotion, pasang `<Audio>` per scene di dalam `Sequence`-nya, jadi kalau kelebihan akan terpotong di batas scene dan langsung ketahuan.
+4. Tulis angka sebagai ucapan ("lima ratus ribu"), dan cek ucapan "DM" (kalau kurang jelas, pakai "D-M").
+
+---
+
+## 8. Daftar SFX (prompt Gemini, bahasa Inggris)
+
+| # | Waktu | Nama file | Deskripsi prompt | Durasi |
+|---|---|---|---|---|
+| 1 | f0 (0:00) | `01-kontrak-whoosh.mp3` | "Fast cinematic whoosh with a paper swish, a document gliding through the air between buildings, sharp and clean, 1.2 seconds" | 1,2 dtk |
+| 2 | f0 (0:00) | `02-angka-retak.mp3` | "Deep sub-bass hit with a glass crack and small debris scatter, dramatic, impactful, 1.5 seconds" | 1,5 dtk |
+| 3 | f0 → f75 | `03-kota-pagi.mp3` | "Morning city ambience, distant traffic, light breeze, a few birds, soft and natural, seamless loop, 30 seconds" (**ambience dasar, volume rendah di semua scene**) | 30 dtk |
+| 4 | f75 (0:02.5) | `04-ruang-rapat.mp3` | "Quiet modern meeting room ambience with soft air conditioning hum and a faint clock ticking, calm but slightly tense, 3 seconds" | 3 dtk |
+| 5 | f165 (0:05.5) | `05-ketik-ponsel.mp3` | "Quick soft smartphone keyboard tapping, six taps, followed by a light search whoosh, 1.5 seconds" | 1,5 dtk |
+| 6 | f240, 270, 300, … f450 (tiap 30 frame, 8x) | `06-tick.mp3` | "Clean digital countdown tick with a soft low beep, tense, crisp, 0.3 second" (diulang 8 kali, tick ke-8 di f450) | 0,3 dtk |
+| 7 | f255 (0:08.5) | `07-kosong.mp3` | "Hollow low blip like an empty result, soft and disappointing, 0.8 second" | 0,8 dtk |
+| 8 | f390, f405, f420 | `08-centang.mp3` | "Three quick checkmark pings with rising pitch, bright and satisfying, 0.3 second each" | 0,3 dtk x3 |
+| 9 | f480 (0:16.0) | `09-kontrak-mendarat.mp3` | "Heavy rubber stamp thud with paper settling, decisive, 0.8 second" | 0,8 dtk |
+| 10 | f480 (0:16.0) | `10-sito-muncul.mp3` | "Bouncy cartoon whoosh followed by a short bright pop, playful, clean, 1 second" (pakai ulang SFX Sito yang sudah ada) | 1 dtk |
+| 11 | f585 (0:19.5) | `11-kartu-harga.mp3` | "Light modern UI card slide with a subtle coin chime, premium, 0.7 second" | 0,7 dtk |
+| 12 | f690, f720 | `12-chip-pop.mp3` | "Two quick bubbly pops, cheerful, 0.5 second" | 0,5 dtk x2 |
+| 13 | f780 (0:26.0) | `13-cta-muncul.mp3` | "Light UI button appear with a positive chime, crisp, 0.6 second" | 0,6 dtk |
+| 14 | f840 (0:28.0) | `14-tombol-klik.mp3` | "Soft satisfying button click with a gentle confirm tone, 0.4 second" | 0,4 dtk |
+
+Volume SFX di bawah VO. Ambience #3 paling pelan.
+
+---
+
+## 9. Musik
+
+- **Mood:** modern, tegas, optimis. Tegang-minimal di awal, lalu terang di payoff.
+- **Tempo:** sekitar **120 BPM**. Satu tick hitung mundur (1 detik) = 2 ketukan, jadi tick pas dengan ritme.
+- **Titik energi:**
+  - **0.0-16.0:** denyut rendah dan minimal, perlahan naik tensinya selama hitung mundur.
+  - **16.0 (Sito muncul):** lagu **naik atau drop**.
+  - **26.0 (CTA):** puncak energi, lalu tahan sampai akhir.
+- Volume musik jauh di bawah VO. Kalau akun TikTok-nya akun bisnis, pilih dari **library musik komersial TikTok**.
+
+---
+
+## 10. CTA
+
+- **Mulai:** detik **26.0 (f780)**. **Tampil penuh 4 detik** (minimal 2 detik sesuai aturan).
+- **Isi layar:** teks "**DM Siteworthy**" sangat besar (170-190 px) di panel putih, dan tombol biru "Kirim DM Sekarang" di bawahnya.
+- **Gerak:** panel scale-in di f780, tombol "ditekan" di f840 (SFX klik), Sito menunjuk tombol.
+- **VO:** "Bisnis Anda mudah dicek? DM Siteworthy sekarang." (nama dan kata DM diucapkan jelas).
+- Tidak ada elemen lain yang bersaing di layar. Tagline dan alamat website tidak dipakai di CTA, supaya fokus ke satu tindakan: **DM**.
+
+---
+
+## 11. Catatan implementasi Remotion
+
+**Komposisi:** `1920×1080`, `30 fps`, `durationInFrames = 900`. Susun dengan `Series` memakai durasi: **75, 90, 75, 120, 120, 105, 105, 90, 120**.
+
+**File yang disarankan:**
+- `theme.ts`: warna realistis di bagian 6, font Manrope dan Inter lewat `@remotion/google-fonts`
+- `Main.tsx`: `Series` semua scene + audio
+- `scenes/S1Hook.tsx` sampai `scenes/CTA.tsx`
+- `3d/CityScene.tsx`: kota dipakai ulang di S1, S3, S5, P1-CTA (ganti kamera per scene)
+- `3d/MeetingRoom.tsx`: khusus S2
+- `3d/Digit8.tsx`: angka 8 dari **2 `TorusGeometry`** ditumpuk, lalu dipisah dan diberi serpihan untuk efek retak
+- `3d/Contract.tsx`: kotak tipis putih krem + batang abu tipis (garis teks) + silinder merah (segel)
+- `3d/Phone.tsx`: `RoundedBox`
+- `3d/SitoMesh.tsx`: **pakai ulang yang sudah ada**, jangan bangun ulang
+- `2d/Countdown.tsx`, `2d/CeoSprite.tsx`, `2d/PriceCard.tsx`, `2d/Chips.tsx`, `2d/CtaPanel.tsx`: semua faux-3D
+
+**Pembagian 3D dan 2D (supaya ringan):**
+- **3D:** kota, angka 8, kontrak, ruang rapat, ponsel, Sito.
+- **2D yang dibuat seolah 3D** (bagian kurang penting dan CTA): hitung mundur, CEO, kartu ✓, kartu harga, chip, panel dan tombol CTA. Caranya:
+  - `perspective` + `rotateX/rotateY` ringan di CSS
+  - bayangan berlapis (`box-shadow` 3-4 lapis)
+  - sisi tebal palsu dari elemen duplikat yang digeser 6-10 px
+  - gerak melayang pelan dengan `sin(frame)`
+
+**Tips performa (laptop GTX 1650 Ti, RAM 16 GB):**
+- Maksimal **satu `ThreeCanvas` aktif** per scene. Pakai `MeshLambertMaterial`/`MeshStandardMaterial` sederhana.
+- Gedung dibuat dari kotak, dengan **satu `CanvasTexture`** untuk pola jendela.
+- Mobil pakai `InstancedMesh`. Bayangan cukup **1 directional light, shadow map 1024**.
+- Tanpa post-processing berat (bloom, DOF). Blur CTA pakai CSS `backdrop-filter`.
+- Render dengan `npx remotion render --gl=angle` dan turunkan `--concurrency` (misalnya 3-4) kalau RAM penuh.
+- Uji dulu preview di skala 50% sebelum render penuh.
+
+**Audio:** satu `<Audio>` musik (volume rendah), satu ambience, satu VO per scene di dalam `Sequence`-nya, dan satu SFX pada frame sesuai bagian 8.
+
+**Aset yang perlu disiapkan Josh:**
+- `public/vo/` (9 file VO per scene)
+- `public/sfx/` (14 prompt, 14 file)
+- `public/music/` (musik TikTok)
+- `SitoMesh.tsx` yang sudah ada
+- **Tidak butuh** screenshot demo atau model 3D eksternal. Semuanya kode murni.
+
+---
+
+## 12. Deskripsi TikTok
+
+**Caption (tidak membocorkan twist):**
+
+> 8 detik. Itu saja waktu yang dibutuhkan satu kontrak untuk pindah. 👀 Tebak penyebabnya sebelum video habis. (Cerita fiktif sebagai ilustrasi.)
+> Bisnis Anda sudah mudah dicek calon klien? DM Siteworthy. 📩
+
+**Hashtag:**
+`#landingpage` `#jasawebsite` `#bisnisindonesia` `#pebisnis` `#websitebisnis` `#siteworthy`
+
+---
+
+## ✅ Checklist akhir
+- [x] Latar bisnis, tanpa warung, tanpa nama orang (hanya "CEO" dan "calon klien")
+- [x] CTA jelas: ajakan + DM + Siteworthy, besar dan diucapkan
+- [x] Frame 0 sudah berisi teks hook + gerakan, tanpa intro logo
+- [x] 3 detik pertama lolos tes "bukan iklan"
+- [x] Tiap scene punya pertanyaan terbuka sebelum payoff
+- [x] Siteworthy pertama muncul di detik 16.0 (hardselling, disengaja)
+- [x] VO tiap scene di bawah durasi scene (batas scene − 0,3 dtk)
+- [x] Total 900 frame cocok dengan tabel
+- [x] Harga, durasi, revisi sesuai data (Landing Page mulai Rp500.000, 7 hari, 1x revisi)
+- [x] Tidak ada klaim palsu, hasil pasti, atau serangan ke kompetitor
+
+
+---
+
+## 3. Keputusan teknis
+- Folder video: `src/videos/delapan-detik/` · id komposisi: `DelapanDetik` · slug: `delapan-detik`
+- 1920×1080 (landscape, sesuai konsep; kit bawaan 9:16) · 30 fps · `TOTAL_FRAMES = 900`
+- Susunan: `Sequence from=` absolut dari `scenes.ts` (hasil sama dengan `Series` di konsep karena tidak ada tumpang tindih)
+- Font: Manrope 800 (heading) + Inter 600 (body/tombol) lewat `@remotion/google-fonts`
+- Warna: semua dari konsep bagian 6, di `theme.ts` (`world`, `brand`, `theme.colors`). Slot kit: bg `#EAF4FB`, surface `#FFFFFF` (dipakai 85%), text/secondary `#101F38`, primary `#0755E8`, accent `#E5322D`
+- Ukuran teks: `theme.type` = headline 120, emphasis 150, caption 66, number 400, button 72; tambahan di `extraType`: hook 140, price 240, chip 96, cta 180
+- Safe zone landscape (perkiraan): top 72, bottom 84, left 96, right 96 (`safeZone.ts` milik video, bukan kit)
+- Watermark: versi landscape di `components/Watermark.tsx`; tampil dari frame 0 (`WATERMARK_FROM = 0`, bisa 480)
+- Audio: VO per scene `vo/scene-01..09.mp3` (dipotong di batas scene), 14 baris SFX di `audio.ts`, musik nonaktif
+- Paket: `@remotion/google-fonts`, `three` + `@react-three/fiber` + `@react-three/drei` (RoundedBox) untuk 3D nanti; maksimal satu `ThreeCanvas` per scene
+- Gaya motion: tegas, impact di S1 (tanpa fade, langsung penuh di frame 0); easing halus, stagger, parallax kamera, glow hemat di scene lain. Semua dihitung dari `useCurrentFrame()`
+- Perubahan Josh di luar konsep: belum ada
+
+## 4. Tabel status scene
+Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ selesai dan sudah dikirim
+
+| # | File | Mulai | Durasi | Isi singkat | Status |
+|---|---|---|---|---|---|
+| 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | 🟡 |
+| 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | 🟡 |
+| 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | 🟡 |
+| 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | 🟡 |
+| 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | 🟡 |
+| 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | 🟡 |
+| 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | 🟡 |
+| 8 | `scenes/P3Jaminan.tsx` | 690 | 90 | Chip "7 hari" dan "Revisi 1x" | 🟡 |
+| 9 | `scenes/CTA.tsx` | 780 | 120 | Panel "DM Siteworthy" + tombol | 🟡 |
+
+## 5. Yang sudah dibuat
+| File | Fungsi |
+|---|---|
+| `src/index.ts` | `registerRoot(RemotionRoot)` |
+| `src/Root.tsx` | `RemotionRoot`, mendaftarkan komposisi `DelapanDetik` |
+| `composition.tsx` | `DelapanDetik`: ThemeProvider, daftar scene dalam `Sequence`, `Watermark`, `AudioLayer` (dua yang terakhir di luar Sequence) |
+| `scenes.ts` | `FPS, WIDTH, HEIGHT, sec(), TOTAL_FRAMES, scenes{s1..cta}, SceneKey, WATERMARK_FROM` + pengecek total frame |
+| `theme.ts` | `theme` (tipe `Theme` kit), `world` (warna dunia), `brand`, `extraType` |
+| `fonts.ts` | `fonts {heading, body, button}` |
+| `safeZone.ts` | `CANVAS` 1920×1080, `SAFE`, `SAFE_BOX` (landscape) |
+| `audio.ts` | `audioEnabled`, `voCues` (9), `sfxCues` (14 baris, tick 8x), `music = null` |
+| `components/Watermark.tsx` | props: `logoFile, ringText?, size?, barTop?, stampTop?, opacity?, visibleFrom?` |
+| `components/ScenePlaceholder.tsx` | props: `code, title, from, duration, onScreen[], needs[], countdownFrom?`. Dibuang bertahap saat scene asli jadi |
+| `scenes/*.tsx` | 9 scene placeholder berisi `ScenePlaceholder` dengan teks layar persis dari konsep |
+| `3d/`, `2d/` | folder kosong (`.gitkeep`) untuk komponen konsep |
+| `siteworthy-kit/` | kit standar, tidak diubah: `ThemeProvider/useTheme`, `AudioLayer`, `WordsIn`, `PopIn`, `CtaButton`, `Watermark` (9:16, tidak dipakai), `safeZone` (9:16, tidak dipakai) |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/CityScene`, `3d/MeetingRoom`, `3d/Digit8`, `3d/Contract`, `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+
+## 6. Aset dan audio
+| Path | Frame mulai | Status |
+|---|---|---|
+| `public/brand/Siteworthy_Blue_Ribbon_Logo_No_BG.png` | 0 (watermark) | belum diverifikasi (Josh sudah punya di proyek lain) |
+| `public/vo/scene-01..09.mp3` | 0, 75, 165, 240, 360, 480, 585, 690, 780 | belum diverifikasi |
+| `public/sfx/01..14` (lihat `audio.ts` untuk frame) | lihat `audio.ts` | belum diverifikasi |
+| `src/videos/delapan-detik/3d/SitoMesh.tsx` | dipakai P1-CTA | belum diunggah ke chat |
+Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
+
+## 7. Sisa pekerjaan (berurutan)
+1. **Langkah berikutnya:** S1 Hook beserta komponennya (`3d/CityScene`, `3d/Digit8`, `3d/Contract`). Hook harus langsung penuh di frame 0 (tanpa fade), dunia sudah bergerak sejak frame 0.
+2. S2 (`3d/MeetingRoom`, `2d/CeoSprite`) → S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
+3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
+4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
+
+## 8. Masalah terbuka
+- Kit bawaan 9:16, konsep landscape → `safeZone.ts` dan `Watermark.tsx` dibuat lokal di folder video. Kit tidak diubah.
+- Watermark (stempel bertuliskan SITEWORTHY + logo) tampil dari frame 0, bertabrakan dengan tes "bukan iklan" 0-16 dtk di konsep. Josh yang menentukan; saklar: `WATERMARK_FROM`.
+- Ambience #3: tabel menulis "f0 → f75", keterangan menyebut semua scene. Dipasang f0-900.
+- Margin `SAFE` landscape adalah perkiraan.
+- Konsep menyebut `Main.tsx`; atas permintaan Josh namanya `composition.tsx`.
+- Belum diverifikasi: apakah `Root.tsx` Josh yang lama sudah punya komposisi lain (jangan timpa; tambahkan blok `Composition`).
