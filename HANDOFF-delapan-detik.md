@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -325,7 +325,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | # | File | Mulai | Durasi | Isi singkat | Status |
 |---|---|---|---|---|---|
 | 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | ✅ (kode dikirim; belum dipreview Josh) |
-| 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | 🟡 |
+| 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | ✅ (kode dikirim; belum dipreview Josh) |
 | 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | 🟡 |
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | 🟡 |
 | 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | 🟡 |
@@ -360,7 +360,15 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `3d/Contract.tsx` | props: `position, rotation, scale, ghost?, opacity?`. Dipakai ulang di S5 (mendarat f480). |
 | `components/SkyBackdrop.tsx` | props: `worldFrame`. Langit gradasi + matahari 2D di belakang canvas transparan. Pakai ulang di scene 3D lain yang memakai `CityScene`. |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/MeetingRoom`, `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+### Dikirim di pengiriman S2
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/S2CeoYakin.tsx` | Scene asli. Kamera `camPose(f)` (fov 40, dolly pelan + getar mikro). `project(pose, titikDunia, w, h)` memproyeksikan titik 3D ke piksel layar dengan kamera yang sama, dipakai untuk menempelkan CEO 2D ke kursi 3D. Kota di luar jendela = `CityScene` dibungkus `<group position={[0,-26,0]}>` (seolah lantai tinggi). |
+| `3d/MeetingRoom.tsx` | Ekspor: `MeetingRoom {frame}` dan konstanta `ROOM` (posisi kursi CEO, tepi meja, jam, dst.). Isi: cangkang ruangan, dinding jendela + 3 sekat, meja, kursi CEO (skala 1.5) dan kursi tamu KOSONG, tumpukan kertas + selembar kertas bergoyang (AC), jam dinding (jarum detik melompat tiap 5 frame), 50 partikel debu. |
+| `2d/CeoSprite.tsx` | props: `frame, hip{x,y}, pxPerUnit, clipY, handL{x,y}, handR{x,y}, size?=1.35, glance?=[46,56,72,82]`. SVG faux-3D, 2 layer komplementer di `clipY` (badan di atas garis tepi meja, lengan di bawahnya). IK dua tulang untuk lengan. Animasi: napas, kedip (tiap 90 frame di f38-41), ketuk meja (tangan kanan), melirik jam (kepala + mata ke kanan f46-82). Pakai ulang di scene lain yang menampilkan CEO (S5: menunduk) dengan mengubah timeline/props. |
+| `2d/Chip.tsx` | props: `label, delay?, fontSize?, rotate?, tone?("navy"\|"blue"), depth?, floatAmp?`. Chip faux-3D (sisi tebal palsu + bayangan berlapis + melayang). **Pakai ulang di P3 untuk "7 hari" dan "Revisi 1x"** (fontSize 96). |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -373,12 +381,17 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/MeetingRoom`, `3d/
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. ~~S1 Hook~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** S2 (`3d/MeetingRoom`, `2d/CeoSprite`) → S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
+1. ~~S1 Hook~~ dan ~~S2 CEO yakin~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`: tambahkan pose kamera baru, jangan ubah kotanya) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
 3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
+- **S2 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 30, 55, 89. Yang paling rawan: (a) CEO 2D harus pas duduk di kursi 3D, garis potong badan harus sejajar tepi jauh meja; kalau meleset, setel `ROOM.ceoChair`, titik `hipP`/`clipP`/`handLP`/`handRP` di `S2CeoYakin.tsx`, atau `size` di `CeoSprite`. (b) Kursi tamu kosong terlihat hanya sebagai sandaran di kiri bawah dan sebagian tertutup panel teks.
+- Warna kulit/jas/dasi CEO tidak ada di konsep: kulit = `woodWarm`, jas = `concrete`, kemeja = `paper`, dasi = `busRed`, rambut = `chair` (semua dari palet), bayangan/sorotan hanya navy/putih transparan.
+- Chip "Proposal terlengkap" diberi 60 px (konsep hanya bilang "chip kecil"), warna navy; tumpukan kertas + folder di meja adalah properti tambahan agar chip punya "benda" (tanpa teks atau klaim baru).
+- CEO digambar lebih besar dari skala asli (kursi 1.5x, sprite 1.35x) agar terbaca; sengaja gaya kartun.
+- Kota di jendela memakai `CityScene` yang digeser y -26. Arah matahari jadi lebih rendah (bayangan lebih panjang) karena target cahaya tidak ikut bergeser.
 - **S1 belum pernah dipreview/dirender** (kode ditulis tanpa menjalankan Remotion, sesuai aturan). Cek di Studio: frame 0, 6, 30, 60, 74. Hanya sintaks yang sudah dicek.
 - Warna angka 8 tidak ditulis di konsep: dipakai putih `#FFFFFF` (sama dengan angka hitung mundur), serpihan sebagian `world.glass`.
 - Teks hook dipecah jadi 2 baris: "8 detik. Kontrak" / "Rp2 miliar pindah." (satu baris tidak muat di 140 px). Isi teks identik dengan konsep.
