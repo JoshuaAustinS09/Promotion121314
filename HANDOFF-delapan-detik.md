@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman P1 Reveal (`P1Reveal.tsx`, `3d/SitoInView`, `2d/LogoReveal`). Sebelumnya: S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -329,7 +329,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | ✅ (kode dikirim; belum dipreview Josh) |
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | ✅ (kode dikirim; belum dipreview Josh) |
 | 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | ✅ (kode dikirim; belum dipreview Josh) |
-| 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | 🟡 |
+| 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | ✅ (kode dikirim; belum dipreview Josh) |
 | 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | 🟡 |
 | 8 | `scenes/P3Jaminan.tsx` | 690 | 90 | Chip "7 hari" dan "Revisi 1x" | 🟡 |
 | 9 | `scenes/CTA.tsx` | 780 | 120 | Panel "DM Siteworthy" + tombol | 🟡 |
@@ -389,7 +389,14 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `2d/CheckCard.tsx` | props: `label, appearAt, litAt, index?, width?=560, height?=150` (frame LOKAL scene). Kartu faux-3D abstrak (bukan tampilan website): meluncur masuk redup di `appearAt`, \"menyala\" di `litAt` (centang biru tergambar, pop, cincin glow). Label Inter 600 66 px. (Konsep menyebut `2d/Chips` untuk ini; nama file jadi `CheckCard` supaya tidak bentrok dengan `Chip`.) |
 | `2d/CeoSprite.tsx` (DIPERLUAS, kompatibel dengan S2) | Prop baru opsional: `down?` (0..1: kepala+wajah turun, mata ke bawah, mulut datar, badan sedikit merosot) dan `tap?` (false = tidak mengetuk). Tanpa meja: `clipY = 1080` supaya semua (badan + lengan) tergambar di layer badan; `glance=[1000,1001,1002,1003]` mematikan lirikan jam. Perilaku S2 tidak berubah. |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/PriceCard`, `2d/CtaPanel`.
+### Dikirim di pengiriman P1
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/P1Reveal.tsx` | Scene asli. `camPose(f)`: mulai persis di pose akhir S5 (fase sin `g = f + 315`, kontrak masih menempel di `LAND`), berayun f3-31 ke pandangan jalan (position [0.9, 2.1, -13.8], target [0.9, 3, -55]), lalu dolly pelan. `sitoAt(f)`: lompatan besar dari kiri (f0-22, parabola + putar rotY), mendarat dengan pegas squash (kaki dikompensasi), lompatan kecil f30-46, lalu melayang + berkedip f66-69. Konstanta `SITO {dist 9, scale 1.5, landR 3.0, landU 0.35}`. Glow biru 2D di titik layar Sito. `LogoReveal` kiri-tengah (left 200, top 120, delay 6). Tagline "Bisnis Anda mudah dicek." (110 px) di panel bawah mulai f34. |
+| `3d/SitoInView.tsx` | Ekspor: `SitoInView {pose, dist, r, u, scale, sito?, fill?}` dan `viewToScreen(dist, r, u, fov, w, h)`. Menempelkan `SitoMesh` Josh (TIDAK diubah) di ruang kamera (kamera + depan*dist + kanan*r + atas*u, menghadap lensa) + satu `pointLight` kecil (distance 5.5, decay 0) agar muka Sito tidak gelap. `sito` = `SitoPose` tanpa x/y/scale (squashX/Y, rotY, rotZ, blink, lookX, lookY). **Pakai ulang di P2 (menunjuk kartu), P3 (jempol), CTA (menunjuk tombol)**: ganti `r`, `u`, `sito`. |
+| `2d/LogoReveal.tsx` | props: `delay?, markWidth?=210, wordSize?=130, file?=LOGO_FILE`. Panel kaca faux-3D berisi tanda "S" (dipotong dari PNG 191x190, tanda hanya mengisi (24,44)-(168,153)) dengan pop + putar + glow biru, dan kata "Siteworthy" via `WordsIn`. `LOGO_FILE = "brand/Logo_No_BG.png"`. |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `2d/PriceCard`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -397,14 +404,15 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai
 | `public/brand/Siteworthy_Blue_Ribbon_Logo_No_BG.png` | 0 (watermark) | belum diverifikasi (Josh sudah punya di proyek lain) |
 | `public/vo/scene-01..09.mp3` | 0, 75, 165, 240, 360, 480, 585, 690, 780 | belum diverifikasi |
 | `public/sfx/01..14` (lihat `audio.ts` untuk frame) | lihat `audio.ts` | belum diverifikasi |
-| `src/videos/delapan-detik/3d/SitoMesh.tsx` | dipakai P1-CTA | belum diunggah ke chat |
+| `src/videos/delapan-detik/3d/SitoMesh.tsx` | dipakai P1-CTA (lewat `3d/SitoInView`) | sudah diunggah Josh di chat P1; tidak diubah, taruh di folder 3d/ |
+| `public/brand/Logo_No_BG.png` | f480 (P1 LogoReveal) | diunggah Josh (191x190 px, tanda S di kotak 24,44-168,153); ada di zip P1 |
 | `public/vo/scene-01.mp3`, `public/sfx/01-kontrak-whoosh.mp3`, `02-angka-retak.mp3`, `03-kota-pagi.mp3` | f0 (dipakai S1) | sudah terpasang di `audio.ts`, file belum diverifikasi |
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, ~~S4 Hasil kosong~~, dan ~~S5 Twist~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** P1 Reveal (minta Josh unggah `SitoMesh.tsx` dulu; logo Siteworthy muncul pertama kali di f480; `CityScene` + pose kamera baru; SFX #9 dan #10 sudah di `audio.ts` f480).
-3. P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
+1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, ~~S4 Hasil kosong~~, ~~S5 Twist~~, dan ~~P1 Reveal~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** P2 Harga (`2d/PriceCard` faux-3D 'Landing Page' + 'Mulai Rp500.000' 240 px biru, slide + scale spring di f585; Sito menunjuk kartu lewat `SitoInView`; SFX #11 sudah di f585).
+3. P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
@@ -445,3 +453,11 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - Tidak ada warna/teks baru di luar konsep: label kartu persis \"Layanan\", \"Portofolio\", \"Kontak\"; teks hook memakai kalimat VO yang sama.
 - CEO di S5 memakai skala 2.8 px/unit dan hanya bust (pinggang ke atas, terpotong tepi layar bawah). Ia tidak diberi chip/teks.
 - Performa: S5 menambah 3 ghost contract (mesh murah) tanpa blur tambahan.
+
+- **P1 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 8, 22, 30, 46, 70, 104. Rawan: (a) ayunan kamera f3-31 dari kontrak ke jalan (terlalu cepat/pusing?); (b) Sito (kanan, x ~1455) tidak menimpa panel logo (kiri, x ~200-960) maupun panel tagline (y > ~810); (c) muka Sito cukup terang (`fill` di `SitoInView`); (d) glow biru terlalu pekat/tidak.
+- Sito ditempel di ruang kamera (bukan berpijak di jalan kota): tidak ada bayangan kontak dan tidak ikut paralaks kota. Kalau terasa melayang di atas video, opsi: tambah cakram bayangan lembut di bawah Sito atau pasang Sito di koordinat dunia.
+- Logo PNG hanya 191 px: tanda S ditampilkan 210 px (diperbesar ~1.5x), agak lembut. Kalau ada versi lebih besar, ganti file dan `LOGO_FILE`.
+- `Logo_No_BG.png` beda nama dengan logo watermark (`Siteworthy_Blue_Ribbon_Logo_No_BG.png`). Kalau keduanya file yang sama, ubah `LOGO_FILE`.
+- `landingZ()` + `LAND` disalin dari S5Twist ke P1Reveal (sengaja tidak mengubah S5). Kalau satu diubah, ubah keduanya.
+- Tagline mulai f34 dan VO mulai f0: cek sinkron setelah VO ada.
+- Musik naik/drop di 16.0 tidak diwakili efek visual tambahan (musik dinonaktifkan).
