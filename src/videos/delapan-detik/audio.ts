@@ -9,11 +9,10 @@ export const audioEnabled: AudioEnabled = { vo: true, sfx: true, music: false };
 // ---- VO: satu file per scene, mulai di frame awal scene.
 // durationInFrames = lama scene, jadi VO yang kepanjangan TERPOTONG di batas scene (langsung ketahuan saat preview).
 const voOrder: SceneKey[] = ["s1", "s2", "s3", "s4", "s5", "p1", "p2", "p3", "cta"];
-const pad = (n: number) => String(n).padStart(2, "0");
 
-export const voCues: AudioCue[] = voOrder.map((key, i) => ({
-  id: `scene-${pad(i + 1)}`,
-  file: `vo/scene-${pad(i + 1)}.wav`,
+export const voCues: AudioCue[] = voOrder.map((key) => ({
+  id: key,
+  file: `vo/${key}.wav`,
   from: scenes[key].from,
   durationInFrames: scenes[key].duration,
   volume: 1,
