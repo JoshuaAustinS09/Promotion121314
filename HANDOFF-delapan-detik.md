@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman P1 Reveal (`P1Reveal.tsx`, `3d/SitoInView`, `2d/LogoReveal`). Sebelumnya: S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman P2 Harga (`P2Harga.tsx`, `2d/PriceCard`). Sebelumnya: P1 Reveal (`P1Reveal.tsx`, `3d/SitoInView`, `2d/LogoReveal`). Sebelumnya: S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -330,7 +330,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | ✅ (kode dikirim; belum dipreview Josh) |
 | 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | ✅ (kode dikirim; belum dipreview Josh) |
 | 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | ✅ (kode dikirim; belum dipreview Josh) |
-| 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | 🟡 |
+| 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | ✅ (kode dikirim; belum dipreview Josh) |
 | 8 | `scenes/P3Jaminan.tsx` | 690 | 90 | Chip "7 hari" dan "Revisi 1x" | 🟡 |
 | 9 | `scenes/CTA.tsx` | 780 | 120 | Panel "DM Siteworthy" + tombol | 🟡 |
 
@@ -396,7 +396,13 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `3d/SitoInView.tsx` | Ekspor: `SitoInView {pose, dist, r, u, scale, sito?, fill?}` dan `viewToScreen(dist, r, u, fov, w, h)`. Menempelkan `SitoMesh` Josh (TIDAK diubah) di ruang kamera (kamera + depan*dist + kanan*r + atas*u, menghadap lensa) + satu `pointLight` kecil (distance 5.5, decay 0) agar muka Sito tidak gelap. `sito` = `SitoPose` tanpa x/y/scale (squashX/Y, rotY, rotZ, blink, lookX, lookY). **Pakai ulang di P2 (menunjuk kartu), P3 (jempol), CTA (menunjuk tombol)**: ganti `r`, `u`, `sito`. |
 | `2d/LogoReveal.tsx` | props: `delay?, markWidth?=210, wordSize?=130, file?=LOGO_FILE`. Panel kaca faux-3D berisi tanda "S" (dipotong dari PNG 191x190, tanda hanya mengisi (24,44)-(168,153)) dengan pop + putar + glow biru, dan kata "Siteworthy" via `WordsIn`. `LOGO_FILE = "brand/Logo_No_BG.png"`. |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `2d/PriceCard`, `2d/CtaPanel`.
+### Dikirim di pengiriman P2
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/P2Harga.tsx` | Scene asli. `camPose(f)` melanjutkan pose akhir P1 (fase sin `g = f + 420`, dolly z -16.2 -> -18.6). `sitoAt(f)`: Sito pindah dari (r 3.0, u 0.35) ke kanan-bawah (r 3.9, u -1.1) f0-20 dengan lompat kecil + squash, lalu "menunjuk": badan menghadap kartu (rotY -0.5, miring rotZ), menyodok pelan tiap 28 frame mulai f26. SitoMesh tidak punya lengan, jadi menunjuk = menghadap + menyodok. Layer: `SkyBackdrop` -> `ThreeCanvas` (`CityCamera` + `CityScene` + `Lobby` + `SitoInView`) -> `PriceCard` (left 130, top 150). Kontrak P1 tidak dipasang lagi (di luar frame). |
+| `2d/PriceCard.tsx` | props: `title, lead, price, delay?, priceSize?=220, titleSize?, depth?=8` (frame LOKAL). Kartu putih faux-3D (perspective, rotateY -9, 8 lapis sisi tebal navy, bayangan 3 lapis, melayang sin). Ukuran mengikuti isi. Stagger: kartu slide+spring (delay) -> judul `WordsIn` (+8) -> garis aksen biru (+16) -> `lead` pop (+20) -> harga slide dari kanan + scale spring (+24), glow biru tipis di teks harga. |
+
+Komponen yang masih harus dibuat: `2d/CtaPanel`. P3 memakai `2d/Chip` + `3d/SitoInView` yang sudah ada.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -411,8 +417,8 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
 1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, ~~S4 Hasil kosong~~, ~~S5 Twist~~, dan ~~P1 Reveal~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** P2 Harga (`2d/PriceCard` faux-3D 'Landing Page' + 'Mulai Rp500.000' 240 px biru, slide + scale spring di f585; Sito menunjuk kartu lewat `SitoInView`; SFX #11 sudah di f585).
-3. P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
+2. ~~P2 Harga~~ selesai (menunggu preview Josh).
+3. **Langkah berikutnya:** P3 Jaminan (dua `Chip` fontSize 96 "7 hari" tone blue dan "Revisi 1x" tone navy, pop f0 dan f30 = SFX #12 di f690/f720; Sito jempol lewat `SitoInView`) → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
@@ -459,5 +465,7 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - Logo PNG hanya 191 px: tanda S ditampilkan 210 px (diperbesar ~1.5x), agak lembut. Kalau ada versi lebih besar, ganti file dan `LOGO_FILE`.
 - `Logo_No_BG.png` beda nama dengan logo watermark (`Siteworthy_Blue_Ribbon_Logo_No_BG.png`). Kalau keduanya file yang sama, ubah `LOGO_FILE`.
 - `landingZ()` + `LAND` disalin dari S5Twist ke P1Reveal (sengaja tidak mengubah S5). Kalau satu diubah, ubah keduanya.
+- **P2 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 20, 30, 54, 104. Rawan: (a) sambungan kamera/Sito dari P1 f104 ke P2 f0 (harus nyaris sama); (b) tepi kanan kartu (x ~1380) vs Sito (x ~1350-1850): kalau bertabrakan, kecilkan `priceSize` atau geser `SITO.r`; (c) arah hadap Sito: `rotY` negatif diasumsikan menghadap kiri (ke kartu), kalau terbalik tukar tandanya; (d) harga 220 px (bukan 240, supaya muat berdampingan dengan Sito), masih di rentang konsep 220-260.
+- P2: tidak ada teks di luar konsep. Garis aksen biru di kartu hanya dekorasi. Ukuran teks judul 120 px (konsep 110-130).
 - Tagline mulai f34 dan VO mulai f0: cek sinkron setelah VO ada.
 - Musik naik/drop di 16.0 tidak diwakili efek visual tambahan (musik dinonaktifkan).
