@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`). Sebelumnya: S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -326,7 +326,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 |---|---|---|---|---|---|
 | 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | ✅ (kode dikirim; belum dipreview Josh) |
 | 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | ✅ (kode dikirim; belum dipreview Josh) |
-| 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | 🟡 |
+| 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | ✅ (kode dikirim; belum dipreview Josh) |
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | 🟡 |
 | 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | 🟡 |
 | 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | 🟡 |
@@ -368,7 +368,14 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `2d/CeoSprite.tsx` | props: `frame, hip{x,y}, pxPerUnit, clipY, handL{x,y}, handR{x,y}, size?=1.35, glance?=[46,56,72,82]`. SVG faux-3D, 2 layer komplementer di `clipY` (badan di atas garis tepi meja, lengan di bawahnya). IK dua tulang untuk lengan. Animasi: napas, kedip (tiap 90 frame di f38-41), ketuk meja (tangan kanan), melirik jam (kepala + mata ke kanan f46-82). Pakai ulang di scene lain yang menampilkan CEO (S5: menunduk) dengan mengubah timeline/props. |
 | `2d/Chip.tsx` | props: `label, delay?, fontSize?, rotate?, tone?("navy"\|"blue"), depth?, floatAmp?`. Chip faux-3D (sisi tebal palsu + bayangan berlapis + melayang). **Pakai ulang di P3 untuk "7 hari" dan "Revisi 1x"** (fontSize 96). |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+### Dikirim di pengiriman S3
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/S3Mencari.tsx` | Scene asli. `camPose(f)`: kamera turun y 14.5 -> 1.7 (easing out-cubic, f0-58) menghadap lobi di sisi kiri jalan (x negatif), lalu dolly pelan sampai f74. fov 40. Layer: `SkyBackdrop` -> `ThreeCanvas` (`CityCamera` + `CityScene` + `Lobby` + `Phone`) -> panel teks (110 px, 2 baris). |
+| `3d/Lobby.tsx` | Ekspor: `Lobby {worldFrame}` dan konstanta `LOBBY {z:-20, xBack, xFront, width, floorY, height}`. Kotak kaca + rangka, atap beton, lantai kayu, meja resepsionis, tanaman, pintu putar berputar. Di sisi x negatif, z = -20 (menghindari pohon di z -12 dan -28). Tanpa teks. |
+| `3d/Phone.tsx` | Ekspor: `Phone {pose, frame}`, `SEARCH_TEXT`. `RoundedBox` navy + layar `CanvasTexture` yang digambar ulang tiap frame oleh `drawSearchScreen(canvas, f)`: kolom pencarian mengetik f10-34, "cari" di f40, lalu titik memuat + kerangka abu. Ponsel menempel di ruang kamera (jarak 4.2, kanan 1.0, atas 0.45). **Dipakai ulang di S4**: tambahkan layar baru (akun lama + halaman kosong) dan prop `tilt` untuk miring; jangan bangun ulang ponselnya. |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -381,8 +388,8 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/Phone`, `3d/SitoMe
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. ~~S1 Hook~~ dan ~~S2 CEO yakin~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`: tambahkan pose kamera baru, jangan ubah kotanya) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
+1. ~~S1 Hook~~, ~~S2 CEO yakin~~, dan ~~S3 Mencari~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** S4 (pakai ulang `3d/Phone`: ponsel miring, layar akun lama + halaman kosong; `2d/Countdown` 8→4) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
 3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
@@ -405,3 +412,9 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - Margin `SAFE` landscape adalah perkiraan.
 - Konsep menyebut `Main.tsx`; atas permintaan Josh namanya `composition.tsx`.
 - Belum diverifikasi: apakah `Root.tsx` Josh yang lama sudah punya komposisi lain (jangan timpa; tambahkan blok `Composition`).
+
+- **S3 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 20, 40, 58, 74. Rawan: (a) posisi/ukuran ponsel (kanan 1.0, atas 0.45, jarak 4.2) dan apakah bagian bawahnya menyentuh panel teks; (b) lobi harus terlihat jelas di akhir, kalau terlalu jauh/dekat setel `position`/`target` di `camPose`; (c) kaca transparan (`depthWrite:false`) bisa tampak aneh terhadap bayangan, kalau begitu naikkan opacity.
+- Teks yang diketik di kolom pencarian (\"nama perusahaan\") **asumsi**: konsep hanya bilang \"kolom pencarian mengetik\". Ubah `SEARCH_TEXT` di `3d/Phone.tsx` kalau mau lain. Mengetik 15 huruf, sedangkan SFX #5 = 6 ketukan (tidak dibuat sinkron per ketukan).
+- Setelah \"cari\" (f40) layar hanya menampilkan titik memuat + kerangka abu (tanpa hasil), supaya hasil \"akun lama\" muncul di S4.
+- Font layar ponsel digambar di canvas memakai `fonts.body`; kalau Inter belum termuat saat frame pertama, huruf bisa jatuh ke sans-serif. Kalau terlihat, tambahkan `waitUntilDone()` dari `loadFont`.
+- Ada 1 `ThreeCanvas` + 1 `CanvasTexture` tambahan (ponsel) di S3; bayangan tetap 1 shadow map.
