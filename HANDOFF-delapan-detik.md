@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman scaffold (struktur, theme, composition, Root, index, 9 scene placeholder).
+Terakhir diperbarui: setelah pengiriman S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -324,7 +324,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 
 | # | File | Mulai | Durasi | Isi singkat | Status |
 |---|---|---|---|---|---|
-| 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | 🟡 |
+| 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | ✅ (kode dikirim; belum dipreview Josh) |
 | 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | 🟡 |
 | 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | 🟡 |
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | 🟡 |
@@ -351,7 +351,16 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `3d/`, `2d/` | folder kosong (`.gitkeep`) untuk komponen konsep |
 | `siteworthy-kit/` | kit standar, tidak diubah: `ThemeProvider/useTheme`, `AudioLayer`, `WordsIn`, `PopIn`, `CtaButton`, `Watermark` (9:16, tidak dipakai), `safeZone` (9:16, tidak dipakai) |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/CityScene`, `3d/MeetingRoom`, `3d/Digit8`, `3d/Contract`, `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+### Dikirim di pengiriman S1 (semua di `src/videos/delapan-detik/`)
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/S1Hook.tsx` | Scene asli (placeholder dibuang). Layer: `SkyBackdrop` -> `ThreeCanvas` (CityCamera + CityScene + Digit8 + Contract) -> panel teks 2D. `camPose(f)` dan `contractAt(f)` adalah fungsi murni dari frame lokal. |
+| `3d/CityScene.tsx` | Ekspor: `CityScene {worldFrame, anchorZ}`, `CityCamera {pose}`, `cameraBasis(pose)`, tipe `CameraPose {position, target, roll?, fov?}`. **Dipakai ulang di S3, S5, P1-CTA: cukup ganti `pose`, jangan bangun ulang kotanya.** `worldFrame` = frame GLOBAL (`scenes.sX.from + frame`), `anchorZ` = z kamera (untuk cahaya dan awan). Jalan memanjang di sumbu z (z +62 ... -175), lebar jalan 10, dinding gedung di x = ±8.5, lajur di x = ±2.5. Isi: 32 gedung (satu CanvasTexture jendela), trotoar, 30 pohon, 10 kendaraan `InstancedMesh`, 5 awan, 1 directional light + shadow 1024, kabut `skyHorizon` 45-150. |
+| `3d/Digit8.tsx` | props: `frame` (lokal), `height` (default 28), `position`. 2 `TorusGeometry` dipotong jadi 11 busur + 40 serpihan. |
+| `3d/Contract.tsx` | props: `position, rotation, scale, ghost?, opacity?`. Dipakai ulang di S5 (mendarat f480). |
+| `components/SkyBackdrop.tsx` | props: `worldFrame`. Langit gradasi + matahari 2D di belakang canvas transparan. Pakai ulang di scene 3D lain yang memakai `CityScene`. |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/MeetingRoom`, `3d/Phone`, `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/CeoSprite`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -360,15 +369,23 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/CityScene`, `3d/Me
 | `public/vo/scene-01..09.mp3` | 0, 75, 165, 240, 360, 480, 585, 690, 780 | belum diverifikasi |
 | `public/sfx/01..14` (lihat `audio.ts` untuk frame) | lihat `audio.ts` | belum diverifikasi |
 | `src/videos/delapan-detik/3d/SitoMesh.tsx` | dipakai P1-CTA | belum diunggah ke chat |
+| `public/vo/scene-01.mp3`, `public/sfx/01-kontrak-whoosh.mp3`, `02-angka-retak.mp3`, `03-kota-pagi.mp3` | f0 (dipakai S1) | sudah terpasang di `audio.ts`, file belum diverifikasi |
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. **Langkah berikutnya:** S1 Hook beserta komponennya (`3d/CityScene`, `3d/Digit8`, `3d/Contract`). Hook harus langsung penuh di frame 0 (tanpa fade), dunia sudah bergerak sejak frame 0.
-2. S2 (`3d/MeetingRoom`, `2d/CeoSprite`) → S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
+1. ~~S1 Hook~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** S2 (`3d/MeetingRoom`, `2d/CeoSprite`) → S3 (`3d/Phone`, kamera turun ke lobi di `CityScene`) → S4 (`2d/Countdown`) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
 3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
+- **S1 belum pernah dipreview/dirender** (kode ditulis tanpa menjalankan Remotion, sesuai aturan). Cek di Studio: frame 0, 6, 30, 60, 74. Hanya sintaks yang sudah dicek.
+- Warna angka 8 tidak ditulis di konsep: dipakai putih `#FFFFFF` (sama dengan angka hitung mundur), serpihan sebagian `world.glass`.
+- Teks hook dipecah jadi 2 baris: "8 detik. Kontrak" / "Rp2 miliar pindah." (satu baris tidak muat di 140 px). Isi teks identik dengan konsep.
+- Kontrak di S1 terbang f0-46 lalu mengecil masuk ke dinding gedung kanan (f46-56). Konsep hanya bilang "melesat dari gedung kiri ke kanan"; akhir geraknya asumsi.
+- Intensitas cahaya memakai `Math.PI * k` (asumsi three r155+). Kalau tampak gelap/terlalu terang, ubah di `Sun` dan `CityScene`.
+- Prop `flat` (tanpa tone mapping) dan `shadows` diteruskan ke `ThreeCanvas`; kalau error tipe, hapus `flat` dulu.
+- Performa: ada bayangan dinamis (1 shadow map 1024) dan ~110 mesh. Kalau preview berat, set `shadows` ke false dulu.
 - Kit bawaan 9:16, konsep landscape → `safeZone.ts` dan `Watermark.tsx` dibuat lokal di folder video. Kit tidak diubah.
 - Watermark (stempel bertuliskan SITEWORTHY + logo) tampil dari frame 0, bertabrakan dengan tes "bukan iklan" 0-16 dtk di konsep. Josh yang menentukan; saklar: `WATERMARK_FROM`.
 - Ambience #3: tabel menulis "f0 → f75", keterangan menyebut semua scene. Dipasang f0-900.
