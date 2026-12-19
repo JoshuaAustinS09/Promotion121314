@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman P3 Jaminan (`P3Jaminan.tsx`, `3d/ThumbsUp`, `2d/Chip` diperluas). Sebelumnya: P2 Harga (`P2Harga.tsx`, `2d/PriceCard`). Sebelumnya: P1 Reveal (`P1Reveal.tsx`, `3d/SitoInView`, `2d/LogoReveal`). Sebelumnya: S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman CTA (`CTA.tsx`, `2d/CtaPanel`), semua scene sudah ditulis. Sebelumnya: P3 Jaminan (`P3Jaminan.tsx`, `3d/ThumbsUp`, `2d/Chip` diperluas). Sebelumnya: P2 Harga (`P2Harga.tsx`, `2d/PriceCard`). Sebelumnya: P1 Reveal (`P1Reveal.tsx`, `3d/SitoInView`, `2d/LogoReveal`). Sebelumnya: S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -332,7 +332,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | ✅ (kode dikirim; belum dipreview Josh) |
 | 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | ✅ (kode dikirim; belum dipreview Josh) |
 | 8 | `scenes/P3Jaminan.tsx` | 690 | 90 | Chip "7 hari" dan "Revisi 1x" | ✅ (kode dikirim; belum dipreview Josh) |
-| 9 | `scenes/CTA.tsx` | 780 | 120 | Panel "DM Siteworthy" + tombol | 🟡 |
+| 9 | `scenes/CTA.tsx` | 780 | 120 | Panel "DM Siteworthy" + tombol | ✅ (kode dikirim; belum dipreview Josh) |
 
 ## 5. Yang sudah dibuat
 | File | Fungsi |
@@ -409,7 +409,13 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `3d/ThumbsUp.tsx` | props: `pose, dist, r, u, scale?, appear?, pulse?, rotY?, rotZ?`. Tangan jempol low-poly (RoundedBox + silinder, biru/navy) di ruang kamera seperti `SitoInView`. Pakai ulang kalau butuh tangan lain. |
 | `2d/Chip.tsx` (DIPERLUAS, kompatibel dengan S2) | Prop baru opsional `heading?: boolean` (true = Manrope 800, sesuai konsep; default tetap Inter 600). |
 
-Komponen yang masih harus dibuat: `2d/CtaPanel`.
+### Dikirim di pengiriman CTA
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/CTA.tsx` | Scene asli. `camPose(f)` melanjutkan P3 (g = f + 615, dolly z -20.7 -> -22.5). `sitoAt(f)`: pindah ke kanan-bawah (r 4.15, u -1.4, scale 1.3) f0-16, menghadap tombol, menyodok f46-60, lompat senang saat klik f60. Blur ringan = `AbsoluteFill` `backdropFilter: blur(5px)` dengan mask gradien (kiri-tengah saja, Sito di kanan tetap tajam), fade-in f0-18. `PRESS = 60` (f840, SFX #14). Panel di left 96, top 150, `titleSize` 170. |
+| `2d/CtaPanel.tsx` | props: `title, button, delay?, pressAt?=60, titleSize?=180, buttonSize?=72, depth?=8`. Panel putih faux-3D (rotateY -7, 8 lapis sisi, bayangan 3 lapis), teks `WordsIn` (+6), tombol biru `PopIn` (+18) dengan glow berdenyut sebelum ditekan, tekan di `pressAt` (scale 0.96, turun 6 px, sisi menipis, cincin ripple). Setelah masuk, panel hanya melayang 4 px (teks tetap terbaca). |
+
+Semua komponen dari konsep bagian 11 sudah ada.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -426,8 +432,8 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, ~~S4 Hasil kosong~~, ~~S5 Twist~~, dan ~~P1 Reveal~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
 2. ~~P2 Harga~~ selesai (menunggu preview Josh).
 3. ~~P3 Jaminan~~ selesai (menunggu preview Josh).
-4. **Langkah berikutnya:** CTA (`2d/CtaPanel`, tombol ditekan f840).
-4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
+4. ~~CTA~~ selesai (menunggu preview Josh).
+5. Terakhir: preview semua scene di Studio, cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
 - **S2 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 30, 55, 89. Yang paling rawan: (a) CEO 2D harus pas duduk di kursi 3D, garis potong badan harus sejajar tepi jauh meja; kalau meleset, setel `ROOM.ceoChair`, titik `hipP`/`clipP`/`handLP`/`handRP` di `S2CeoYakin.tsx`, atau `size` di `CeoSprite`. (b) Kursi tamu kosong terlihat hanya sebagai sandaran di kiri bawah dan sebagian tertutup panel teks.
@@ -477,5 +483,7 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - P2: tidak ada teks di luar konsep. Garis aksen biru di kartu hanya dekorasi. Ukuran teks judul 120 px (konsep 110-130).
 - **P3 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 14, 30, 44, 56, 89. Rawan: (a) sambungan Sito dari P2 f104 ke P3 f0; (b) tangan jempol terbaca sebagai jempol (bentuk buatan saya, warna biru/navy brand) dan tidak menimpa Sito atau chip 2 (x ~640-1240, y ~580-760); (c) `rotY`/`rotZ` tangan bisa disetel di pemanggilan `ThumbsUp`.
 - P3: SitoMesh tak punya lengan, jadi jempol = tangan 3D terpisah di sisi Sito (konsep hanya bilang \"mengacungkan jempol\"). Tidak ada SFX untuk jempol (konsep tidak punya).
+- **CTA belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 18, 40, 58, 62, 80, 119. Rawan: (a) tepi kanan panel (x ~1530) vs Sito (x ~1430-1860), sedikit tumpang tindih di sudut bawah panel; kalau mengganggu kecilkan `titleSize` atau geser `SITO.r`; (b) blur bermasker (`backdropFilter` + `maskImage`) kadang tidak sama di render `--gl=angle`; kalau aneh, hapus mask dan blur-kan seluruh layar atau matikan blur; (c) Sito terlihat menunjuk tombol (tombol di sekitar x 800, y 520); (d) jempol P3 hilang dengan cut di f780.
+- CTA: tombol di dalam panel putih (konsep: \"di bawahnya\"). Teks 170 px (konsep 170-190). Tidak ada tagline atau alamat website (sesuai konsep).
 - Tagline mulai f34 dan VO mulai f0: cek sinkron setelah VO ada.
 - Musik naik/drop di 16.0 tidak diwakili efek visual tambahan (musik dinonaktifkan).
