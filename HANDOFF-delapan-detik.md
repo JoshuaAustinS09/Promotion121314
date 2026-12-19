@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`). Sebelumnya: S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -327,7 +327,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | 1 | `scenes/S1Hook.tsx` | 0 | 75 | Kota pagi 3D, angka 8 retak, kontrak melesat | ✅ (kode dikirim; belum dipreview Josh) |
 | 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | ✅ (kode dikirim; belum dipreview Josh) |
 | 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | ✅ (kode dikirim; belum dipreview Josh) |
-| 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | 🟡 |
+| 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | ✅ (kode dikirim; belum dipreview Josh) |
 | 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | 🟡 |
 | 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | 🟡 |
 | 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | 🟡 |
@@ -375,7 +375,14 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `3d/Lobby.tsx` | Ekspor: `Lobby {worldFrame}` dan konstanta `LOBBY {z:-20, xBack, xFront, width, floorY, height}`. Kotak kaca + rangka, atap beton, lantai kayu, meja resepsionis, tanaman, pintu putar berputar. Di sisi x negatif, z = -20 (menghindari pohon di z -12 dan -28). Tanpa teks. |
 | `3d/Phone.tsx` | Ekspor: `Phone {pose, frame}`, `SEARCH_TEXT`. `RoundedBox` navy + layar `CanvasTexture` yang digambar ulang tiap frame oleh `drawSearchScreen(canvas, f)`: kolom pencarian mengetik f10-34, "cari" di f40, lalu titik memuat + kerangka abu. Ponsel menempel di ruang kamera (jarak 4.2, kanan 1.0, atas 0.45). **Dipakai ulang di S4**: tambahkan layar baru (akun lama + halaman kosong) dan prop `tilt` untuk miring; jangan bangun ulang ponselnya. |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/Countdown`, `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+### Dikirim di pengiriman S4
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/S4HasilKosong.tsx` | Scene asli. `camPose(f)` melanjutkan pose akhir S3 (fase sin() disambung dengan `g = f + 75`), lalu dolly mundur-ke-depan z -10.6 -> -12.8. Layer: `SkyBackdrop` -> `ThreeCanvas` (`CityCamera` + `CityScene` + `Lobby` + `Phone variant=\"results\"`) -> `Countdown from={8}` (kiri, left 440 top 150) -> panel teks dua `WordsIn` (\"Hanya akun lama.\" delay 6, \"Dua tahun tanpa kabar.\" delay 36, 110 px). |
+| `2d/Countdown.tsx` | props: `from, perSecond?=30, fontSize?=400, depth?=12`. Angka = `from - floor(frameLokal/perSecond)` (min 0). Faux-3D: perspective + rotateY -14, 12 lapisan sisi tebal navy, bayangan berlapis, flip kecil 9 frame tiap detik, melayang `sin`, **merah sinyal + getar saat angka <= 3**. **Pakai ulang di S5: `<Countdown from={4} />`** (tampil 4,3,2,1; angka 0 tidak tampil di S5, lihat Masalah terbuka). |
+| `3d/Phone.tsx` (DIPERLUAS, kompatibel dengan S3) | Prop baru opsional: `variant?: \"search\"\|\"results\"`, `offset?{r,u}`, `scale?`, `extraTilt?[x,y,z]`, `enterFrames?` (0 = tanpa meluncur masuk), `timeOffset?`. Ekspor baru: `drawResultsScreen` (kartu \"akun lama\" abu redup meluncur f6-20, halaman kosong putus-putus + kaca pembesar dicoret f18-32). Pemanggilan S3 tidak berubah. |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -388,8 +395,8 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. ~~S1 Hook~~, ~~S2 CEO yakin~~, dan ~~S3 Mencari~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** S4 (pakai ulang `3d/Phone`: ponsel miring, layar akun lama + halaman kosong; `2d/Countdown` 8→4) → S5 (`2d/Chips` kartu ✓, kontrak mendarat di f480).
+1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, dan ~~S4 Hasil kosong~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** S5 (`<Countdown from={4} />`; `2d/Chips`/kartu ✓ Layanan, Portofolio, Kontak menyala di f390/405/420 global = lokal 30/45/60; `Contract` mendarat di gedung seberang f480; CEO 2D menunduk 1 detik terakhir via `CeoSprite`; `CityScene` pose baru) (`2d/Chips` kartu ✓, kontrak mendarat di f480).
 3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
@@ -418,3 +425,9 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - Setelah \"cari\" (f40) layar hanya menampilkan titik memuat + kerangka abu (tanpa hasil), supaya hasil \"akun lama\" muncul di S4.
 - Font layar ponsel digambar di canvas memakai `fonts.body`; kalau Inter belum termuat saat frame pertama, huruf bisa jatuh ke sans-serif. Kalau terlihat, tambahkan `waitUntilDone()` dari `loadFont`.
 - Ada 1 `ThreeCanvas` + 1 `CanvasTexture` tambahan (ponsel) di S3; bayangan tetap 1 shadow map.
+
+- **S4 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 15, 30, 60, 119. Rawan: (a) sambungan kamera dan ponsel dari S3 ke S4 (frame 74 S3 -> 0 S4 harus nyaris sama); (b) hitung mundur (left 440, top 150) tidak menabrak ponsel (mulai x ~1160) dan panel teks (mulai y ~690); (c) pil \"akun lama\" di layar adalah satu-satunya teks di layar ponsel (kata itu ada di konsep).
+- Konsep: kartu \"akun lama\" dan halaman kosong. Isi kartu (avatar + batang abu) dan ikon kaca pembesar dicoret merah sinyal adalah visual abstrak buatan saya, tanpa teks tambahan.
+- Warna sisi tebal angka hitung mundur selalu navy (bukan merah tua) agar tidak menambah warna di luar palet.
+- Angka 0: `Countdown` di S5 hanya sampai 1 (frame lokal 119). Konsep bilang kontrak mendarat \"saat angka 0\" di f480; kalau mau angka 0 sempat tampil, tambah 1-2 frame di S5 atau tampilkan 0 di P1 (Josh menentukan).
+- Ketukan SFX: tick #6 (f240/270/300/330) dan #7 (f255) sudah di `audio.ts`; flip angka jatuh tepat di awal tiap detik, jadi sinkron dengan tick.
