@@ -14,6 +14,7 @@ type ChipProps = {
   tone?: "navy" | "blue";
   depth?: number; // tebal sisi palsu (px)
   floatAmp?: number; // amplitudo melayang (px)
+  heading?: boolean; // true = Manrope 800 (dipakai P3, sesuai konsep); default Inter 600 (S2)
 };
 
 export const Chip: React.FC<ChipProps> = ({
@@ -24,6 +25,7 @@ export const Chip: React.FC<ChipProps> = ({
   tone = "navy",
   depth = 8,
   floatAmp = 6,
+  heading = false,
 }) => {
   const frame = useCurrentFrame();
   const theme = useTheme();
@@ -33,8 +35,8 @@ export const Chip: React.FC<ChipProps> = ({
   const pill: React.CSSProperties = {
     padding: `${size * 0.22}px ${size * 0.6}px`,
     borderRadius: 999,
-    fontFamily: theme.fonts.body,
-    fontWeight: 600,
+    fontFamily: heading ? theme.fonts.heading : theme.fonts.body,
+    fontWeight: heading ? 800 : 600,
     fontSize: size,
     lineHeight: 1.1,
     whiteSpace: "nowrap",
