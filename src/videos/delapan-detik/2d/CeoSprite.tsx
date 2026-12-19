@@ -26,6 +26,8 @@ type CeoSpriteProps = {
   handR: P;
   size?: number; // pengali gaya kartun (default 1.35)
   glance?: [number, number, number, number]; // frame: mulai menoleh, tertahan, mulai kembali, selesai
+  down?: number; // 0..1 menunduk (kepala turun, mata ke bawah, mulut datar). Dipakai S5. Default 0 = perilaku S2
+  tap?: boolean; // false = tidak mengetuk meja (S5). Default true
 };
 
 const SKIN = world.woodWarm;
@@ -113,13 +115,15 @@ export const CeoSprite: React.FC<CeoSpriteProps> = ({
   handR,
   size = 1.35,
   glance = [46, 56, 72, 82],
+  down = 0,
+  tap = true,
 }) => {
   const k = (pxPerUnit * size) / 100; // px per unit desain
   const W = 1920;
   const H = 1080;
 
   // ---- animasi ----
-  const breath = 1 + Math.sin(frame / 15) * 0.012;
+  const breath = 1 + Math.sin(frame / 15) * 0.012 - down * 0.05;
   const g = interpolate(frame, glance, [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -131,7 +135,7 @@ export const CeoSprite: React.FC<CeoSpriteProps> = ({
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const tapLift = tapActive * 14 * Math.pow(Math.max(0, Math.sin(frame * 0.8)), 2); // px layar, tangan kanan terangkat lalu "mengetuk"
+  const tapLift = (tap ? tapActive : 0) * 14 * Math.pow(Math.max(0, Math.sin(frame * 0.8)), 2); // px layar, tangan kanan terangkat lalu "mengetuk"
 
   // titik tangan -> koordinat desain (pinggul = 0,0)
   const toLocal = (p: P, lift = 0): [number, number] => [(p.x - hip.x) / k, (p.y - lift - hip.y) / k];
@@ -162,7 +166,7 @@ export const CeoSprite: React.FC<CeoSpriteProps> = ({
         <rect x={-6} y={-64} width={12} height={4} fill={NAVY_A(0.25)} />
 
         {/* kepala */}
-        <g transform={`translate(${headX} 0) rotate(${g * 5} 0 -62)`}>
+        <g transform={`translate(${headX} ${down * 5}) rotate(${g * 5} 0 -62)`}>
           <ellipse cx={-14} cy={-76} rx={3} ry={4.6} fill={SKIN} />
           <ellipse cx={14} cy={-76} rx={3} ry={4.6} fill={SKIN} />
           <ellipse cx={0} cy={-77} rx={14} ry={16.5} fill={SKIN} />
@@ -172,19 +176,25 @@ export const CeoSprite: React.FC<CeoSpriteProps> = ({
           <path d="M -14.6,-80 Q -15.5,-97.5 0,-97.5 Q 15.5,-97.5 14.6,-80 Q 10,-89 0,-89 Q -10,-89 -14.6,-80 Z" fill={HAIR} />
           <path d="M -9,-95 Q 0,-99 9,-95" stroke={WHITE_A(0.25)} strokeWidth={1.6} fill="none" strokeLinecap="round" />
           {/* wajah: bergeser lebih jauh dari kepala saat menoleh */}
-          <g transform={`translate(${faceShift} 0)`}>
+          <g transform={`translate(${faceShift} ${down * 4.5})`}>
             <path d="M -9.5,-84.5 L -2.5,-85.5" stroke={HAIR} strokeWidth={1.7} strokeLinecap="round" />
             <path d="M 2.5,-85.5 L 9.5,-84.5" stroke={HAIR} strokeWidth={1.7} strokeLinecap="round" />
             {[-5.6, 5.6].map((ex) => (
-              <g key={ex} transform={`translate(${ex} -78.5) scale(1 ${blink})`}>
+              <g key={ex} transform={`translate(${ex} -78.5) scale(1 ${blink * (1 - 0.4 * down)})`}>
                 <ellipse cx={0} cy={0} rx={3.9} ry={3.3} fill="#FFFFFF" />
-                <circle cx={pupilShift} cy={0.2} r={1.9} fill={HAIR} />
+                <circle cx={pupilShift} cy={0.2 + down * 1.2} r={1.9} fill={HAIR} />
                 <circle cx={pupilShift + 0.7} cy={-0.5} r={0.6} fill="#FFFFFF" />
               </g>
             ))}
             <path d="M 0.5,-79 L -1.8,-73 L 1.8,-72.6" stroke={NAVY_A(0.3)} strokeWidth={1.2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            {/* senyum miring: yakin menang */}
-            <path d="M -5,-67.5 Q 0.5,-64.6 6,-69" stroke={HAIR} strokeWidth={1.7} fill="none" strokeLinecap="round" />
+            {/* senyum miring (yakin menang) -> mulut datar menurun saat menunduk */}
+            <path
+              d={down > 0.5 ? "M -5,-67 Q 0,-69.4 5,-67" : "M -5,-67.5 Q 0.5,-64.6 6,-69"}
+              stroke={HAIR}
+              strokeWidth={1.7}
+              fill="none"
+              strokeLinecap="round"
+            />
           </g>
         </g>
       </g>

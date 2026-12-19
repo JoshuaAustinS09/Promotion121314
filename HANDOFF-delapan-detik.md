@@ -1,6 +1,6 @@
 # HANDOFF: Delapan Detik (Remotion)
 
-Terakhir diperbarui: setelah pengiriman S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
+Terakhir diperbarui: setelah pengiriman S5 Twist (`S5Twist.tsx`, `2d/CheckCard`, `2d/CeoSprite` diperluas). Sebelumnya: S4 Hasil kosong (`S4HasilKosong.tsx`, `2d/Countdown`, `3d/Phone` diperluas). Sebelumnya: S3 Mencari (`S3Mencari.tsx`, `3d/Lobby`, `3d/Phone`), S2 CEO yakin (`S2CeoYakin.tsx`, `3d/MeetingRoom`, `2d/CeoSprite`, `2d/Chip`). Sebelumnya: S1 Hook (`S1Hook.tsx`, `3d/CityScene`, `3d/Digit8`, `3d/Contract`, `components/SkyBackdrop`). Scaffold sebelumnya: struktur, theme, composition, Root, index, 9 scene placeholder.
 
 ## 1. Instruksi untuk Claude penerus
 - Pakai skill **/siteworthy-remotion** dan ikuti **mode lanjutan** di SKILL.md.
@@ -328,7 +328,7 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | 2 | `scenes/S2CeoYakin.tsx` | 75 | 90 | Ruang rapat 3D, CEO 2D mengetuk meja | ✅ (kode dikirim; belum dipreview Josh) |
 | 3 | `scenes/S3Mencari.tsx` | 165 | 75 | Lobi kaca, ponsel 3D, kolom pencarian mengetik | ✅ (kode dikirim; belum dipreview Josh) |
 | 4 | `scenes/S4HasilKosong.tsx` | 240 | 120 | Ponsel miring, akun lama, hitung mundur 8→4 | ✅ (kode dikirim; belum dipreview Josh) |
-| 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | 🟡 |
+| 5 | `scenes/S5Twist.tsx` | 360 | 120 | Hitung mundur 4→0, 3 kartu ✓, kontrak mendarat | ✅ (kode dikirim; belum dipreview Josh) |
 | 6 | `scenes/P1Reveal.tsx` | 480 | 105 | Sito melompat masuk, logo Siteworthy | 🟡 |
 | 7 | `scenes/P2Harga.tsx` | 585 | 105 | Kartu Landing Page, Rp500.000 | 🟡 |
 | 8 | `scenes/P3Jaminan.tsx` | 690 | 90 | Chip "7 hari" dan "Revisi 1x" | 🟡 |
@@ -382,7 +382,14 @@ Legenda: ⬜ belum · 🟡 placeholder (scaffold saja, isi asli belum) · ✅ se
 | `2d/Countdown.tsx` | props: `from, perSecond?=30, fontSize?=400, depth?=12`. Angka = `from - floor(frameLokal/perSecond)` (min 0). Faux-3D: perspective + rotateY -14, 12 lapisan sisi tebal navy, bayangan berlapis, flip kecil 9 frame tiap detik, melayang `sin`, **merah sinyal + getar saat angka <= 3**. **Pakai ulang di S5: `<Countdown from={4} />`** (tampil 4,3,2,1; angka 0 tidak tampil di S5, lihat Masalah terbuka). |
 | `3d/Phone.tsx` (DIPERLUAS, kompatibel dengan S3) | Prop baru opsional: `variant?: \"search\"\|\"results\"`, `offset?{r,u}`, `scale?`, `extraTilt?[x,y,z]`, `enterFrames?` (0 = tanpa meluncur masuk), `timeOffset?`. Ekspor baru: `drawResultsScreen` (kartu \"akun lama\" abu redup meluncur f6-20, halaman kosong putus-putus + kaca pembesar dicoret f18-32). Pemanggilan S3 tidak berubah. |
 
-Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/PriceCard`, `2d/Chips`, `2d/CtaPanel`.
+### Dikirim di pengiriman S5
+| File | Fungsi, props, dan catatan pemakaian ulang |
+|---|---|
+| `scenes/S5Twist.tsx` | Scene asli. `camPose(f)` melanjutkan pose akhir S4 (menghadap lobi, fase sin `g = f + 195`), lalu `pan(f)` (f46-112, inOut-cubic) menyapu target ke titik pendaratan `LAND` sambil naik sedikit + roll. `contractAt(f)` = fungsi murni: melayang di depan lobi (grow f48-58), meluncur f58-116 (busur 3 unit), mendarat menempel fasad kanan (x 8.45, y 8.5, z = tengah gedung kanan yang memuat z -26, dihitung `landingZ()` dengan rumus `buildCity` yang sama) dan tahan sampai f119. 3 \"ghost\" contract sebagai jejak. Kartu centang kolom kanan (left 1230, top 104). `Countdown from={4}` di posisi sama dengan S4. `CeoSprite` kanan-bawah (hip x 1770, y 1000), masuk f78-90, menunduk f90-108. Panel teks: baris A (\"Bukan harga.\" f4, \"Bukan kualitas.\" f28) diganti baris B (\"Tapi\" f64 + \"bukti\" pop f74, 150 px biru) di panel yang sama. |
+| `2d/CheckCard.tsx` | props: `label, appearAt, litAt, index?, width?=560, height?=150` (frame LOKAL scene). Kartu faux-3D abstrak (bukan tampilan website): meluncur masuk redup di `appearAt`, \"menyala\" di `litAt` (centang biru tergambar, pop, cincin glow). Label Inter 600 66 px. (Konsep menyebut `2d/Chips` untuk ini; nama file jadi `CheckCard` supaya tidak bentrok dengan `Chip`.) |
+| `2d/CeoSprite.tsx` (DIPERLUAS, kompatibel dengan S2) | Prop baru opsional: `down?` (0..1: kepala+wajah turun, mata ke bawah, mulut datar, badan sedikit merosot) dan `tap?` (false = tidak mengetuk). Tanpa meja: `clipY = 1080` supaya semua (badan + lengan) tergambar di layer badan; `glance=[1000,1001,1002,1003]` mematikan lirikan jam. Perilaku S2 tidak berubah. |
+
+Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai ulang punya Josh**), `2d/PriceCard`, `2d/CtaPanel`.
 
 ## 6. Aset dan audio
 | Path | Frame mulai | Status |
@@ -395,9 +402,9 @@ Komponen yang masih harus dibuat (dari konsep bagian 11): `3d/SitoMesh` (**pakai
 Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 
 ## 7. Sisa pekerjaan (berurutan)
-1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, dan ~~S4 Hasil kosong~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
-2. **Langkah berikutnya:** S5 (`<Countdown from={4} />`; `2d/Chips`/kartu ✓ Layanan, Portofolio, Kontak menyala di f390/405/420 global = lokal 30/45/60; `Contract` mendarat di gedung seberang f480; CEO 2D menunduk 1 detik terakhir via `CeoSprite`; `CityScene` pose baru) (`2d/Chips` kartu ✓, kontrak mendarat di f480).
-3. P1 (minta Josh unggah `SitoMesh.tsx`) → P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
+1. ~~S1 Hook~~, ~~S2 CEO yakin~~, ~~S3 Mencari~~, ~~S4 Hasil kosong~~, dan ~~S5 Twist~~ selesai (menunggu preview Josh; kalau ada yang perlu disetel, lihat Masalah terbuka).
+2. **Langkah berikutnya:** P1 Reveal (minta Josh unggah `SitoMesh.tsx` dulu; logo Siteworthy muncul pertama kali di f480; `CityScene` + pose kamera baru; SFX #9 dan #10 sudah di `audio.ts` f480).
+3. P2 (`2d/PriceCard`) → P3 → CTA (`2d/CtaPanel`, tombol ditekan f840).
 4. Terakhir: cek performa (satu `ThreeCanvas` per scene, `InstancedMesh` mobil), `Perlu dicek` di bawah.
 
 ## 8. Masalah terbuka
@@ -431,3 +438,10 @@ Tidak butuh screenshot atau model 3D eksternal (semua kode murni).
 - Warna sisi tebal angka hitung mundur selalu navy (bukan merah tua) agar tidak menambah warna di luar palet.
 - Angka 0: `Countdown` di S5 hanya sampai 1 (frame lokal 119). Konsep bilang kontrak mendarat \"saat angka 0\" di f480; kalau mau angka 0 sempat tampil, tambah 1-2 frame di S5 atau tampilkan 0 di P1 (Josh menentukan).
 - Ketukan SFX: tick #6 (f240/270/300/330) dan #7 (f255) sudah di `audio.ts`; flip angka jatuh tepat di awal tiap detik, jadi sinkron dengan tick.
+
+- **S5 belum pernah dipreview/dirender.** Cek di Studio: frame lokal 0, 30, 45, 60, 85, 110, 116, 119. Rawan: (a) apakah kontrak benar-benar tampak keluar dari lobi lalu mengisi layar saat mendarat (kamera menyapu ~140 derajat di f46-112; kalau kontrak keluar frame, majukan/mundurkan angka 46 di `pan()` atau `LAUNCH`); (b) kontrak menempel mulus di fasad kanan (kalau ada pohon di z yang sama menutupi, naikkan `LAND.y`); (c) CEO di sudut kanan-bawah dan panel teks tidak bertabrakan (panel mulai x ~410-1510 di tengah, CEO x ~1700-1840); (d) kartu centang tidak menabrak kontrak di tengah.
+- Ponsel S4 hilang dengan cut di f360 (tidak ada animasi keluar). Kalau terasa kasar, beri `Phone` animasi keluar di akhir S4.
+- Angka 0 tidak tampil (Countdown berhenti di 1, frame lokal 90-119). Kontrak mendarat di f476-480 menggantikan peran \"saat angka 0\".
+- Tidak ada warna/teks baru di luar konsep: label kartu persis \"Layanan\", \"Portofolio\", \"Kontak\"; teks hook memakai kalimat VO yang sama.
+- CEO di S5 memakai skala 2.8 px/unit dan hanya bust (pinggang ke atas, terpotong tepi layar bawah). Ia tidak diberi chip/teks.
+- Performa: S5 menambah 3 ghost contract (mesh murah) tanpa blur tambahan.
